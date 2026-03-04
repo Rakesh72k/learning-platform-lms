@@ -1,0 +1,146 @@
+<h3>Middleware and Pipeline in Node.js</h3>
+
+<p>Middleware is fundamental to Node.js frameworks like Express. Middleware functions process requests and responses in a pipeline, handling tasks like logging, authentication, validation, and error handling before the final route handler.</p>
+
+<h4>What is Middleware?</h4>
+
+<p>Middleware is a function that has access to the request object (req), response object (res), and the next middleware function (next). It can end the request-response cycle or pass control to the next middleware.</p>
+
+<pre><code>/* Basic middleware structure */
+function myMiddleware(req, res, next) {
+  console.log('Middleware called');
+  /* Do something with request */
+  next(); /* Pass to next middleware */
+}
+
+/* Express middleware */
+app.use(myMiddleware);
+
+/* Route handler (also middleware) */
+app.get('/users', (req, res) => {
+  res.send('User list');
+});</code></pre>
+
+<h4>Middleware Pipeline</h4>
+
+<p>Requests flow through a pipeline of middleware in order:</p>
+
+<pre><code>/* Request flow */
+Request → Logger → Auth → Validate → Route Handler → Response
+
+/* Each middleware calls next() to pass control */
+const logger = (req, res, next) => {
+  console.log(`${req.method} ${req.path}`);
+  next();
+};
+
+const auth = (req, res, next) => {
+  if (req.headers.authorization) {
+    next();
+  } else {
+    res.status(401).send('Unauthorized');
+  }
+};
+
+const validate = (req, res, next) => {
+  if (req.body.name) {
+    next();
+  } else {
+    res.status(400).send('Name required');
+  }
+};
+
+app.use(logger);
+app.use(auth);
+app.use(validate);
+
+app.post('/users', (req, res) => {
+  res.send('User created');
+});</code></pre>
+
+<h4>Built-in Middleware</h4>
+
+<table>
+  <tr>
+    <th>Middleware</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td>express.json()</td>
+    <td>Parse JSON request body</td>
+  </tr>
+  <tr>
+    <td>express.text()</td>
+    <td>Parse text request body</td>
+  </tr>
+  <tr>
+    <td>express.urlencoded()</td>
+    <td>Parse URL-encoded bodies</td>
+  </tr>
+  <tr>
+    <td>express.static()</td>
+    <td>Serve static files</td>
+  </tr>
+</table>
+
+<h4>Custom Middleware Examples</h4>
+
+<pre><code>/* Timing middleware */
+const timing = (req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.path} took ${Date.now() - start}ms`);
+  });
+  next();
+};
+
+/* Request data middleware */
+const requestLogger = (req, res, next) => {
+  console.log({
+    method: req.method,
+    path: req.path,
+    query: req.query,
+    body: req.body
+  });
+  next();
+};
+
+/* Error handling middleware (must have 4 parameters) */
+const errorHandler = (err, req, res, next) => {
+  console.error(err.message);
+  res.status(500).json({ error: err.message });
+};
+
+app.use(timing);
+app.use(requestLogger);
+app.use(errorHandler);</code></pre>
+
+<h4>Conditional Middleware</h4>
+
+<pre><code>/* Apply middleware only to specific routes */
+const adminOnly = (req, res, next) => {
+  if (req.user.role === 'admin') {
+    next();
+  } else {
+    res.status(403).send('Admin only');
+  }
+};
+
+/* Apply to single route */
+app.delete('/users/:id', adminOnly, (req, res) => {
+  /* Delete user */
+});
+
+/* Apply to multiple routes */
+app.delete('/posts/:id', adminOnly, (req, res) => {});
+app.delete('/settings', adminOnly, (req, res) => {});</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Order middleware correctly (dependencies matter)</li>
+  <li>Always call next() or send response</li>
+  <li>Use error-handling middleware for all errors</li>
+  <li>Keep middleware focused and reusable</li>
+  <li>Document middleware behavior</li>
+</ul>

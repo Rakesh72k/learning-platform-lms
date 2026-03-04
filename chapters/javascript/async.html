@@ -1,0 +1,91 @@
+<h3>Asynchronous JavaScript</h3>
+<p>Asynchronous programming allows JavaScript to perform long-running operations without blocking the user interface.</p>
+
+<h4>Callbacks</h4>
+
+<pre><code>// Function that takes a callback
+function fetchData(callback) {
+  setTimeout(function() {
+    const data = 'Hello from server';
+    callback(data);
+  }, 2000);
+}
+
+// Using callback
+fetchData(function(data) {
+  console.log(data);
+});</code></pre>
+
+<h4>Promises</h4>
+
+<pre><code>// Create a promise
+let promise = new Promise(function(resolve, reject) {
+  setTimeout(function() {
+    resolve('Success!');
+    // reject('Error!');
+  }, 2000);
+});
+
+// Use promise
+promise
+  .then(function(result) {
+    console.log(result);
+  })
+  .catch(function(error) {
+    console.log(error);
+  })
+  .finally(function() {
+    console.log('Done');
+  });</code></pre>
+
+<h4>Async/Await</h4>
+
+<pre><code>// Async function returns a promise
+async function getData() {
+  try {
+    const response = await fetch('data.json');
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Use async function
+getData().then(data => console.log(data));</code></pre>
+
+<h4>Promise Methods</h4>
+
+<pre><code>// Wait for all promises
+Promise.all([promise1, promise2, promise3])
+  .then(results => console.log(results))
+  .catch(error => console.error(error));
+
+// Wait for first fulfilled
+Promise.race([promise1, promise2])
+  .then(result => console.log(result));
+
+// Always resolve (no error)
+Promise.allSettled([promise1, promise2])</code></pre>
+
+<h4>SetTimeout and SetInterval</h4>
+
+<pre><code>// Run after delay
+setTimeout(function() {
+  console.log('After 2 seconds');
+}, 2000);
+
+// Run repeatedly
+let intervalId = setInterval(function() {
+  console.log('Every second');
+}, 1000);
+
+// Cancel interval
+clearInterval(intervalId);
+
+// Cancel timeout
+let timeoutId = setTimeout(handler, 5000);
+clearTimeout(timeoutId);</code></pre>
+
+<p>Asynchronous programming is essential for responsive web applications!</p>
+

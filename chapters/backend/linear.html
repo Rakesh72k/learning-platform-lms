@@ -1,0 +1,90 @@
+<h3>Data Structures: Linear Collections (Arrays & Lists)</h3>
+
+<p><strong>Chapter Overview:</strong> Arrays and linked lists are fundamental data structures. Arrays are ideal for random access; linked lists excel at insertion/deletion. Understanding their trade-offs is crucial for performance.</p>
+
+<h4>Arrays</h4>
+
+<p><strong>What they are:</strong> Contiguous blocks of memory storing multiple values of the same type.</p>
+
+<pre><code>const numbers = [10, 20, 30, 40, 50];
+
+/* Access by index: O(1) - instant */
+console.log(numbers[2]);  /* 30 */
+
+/* Add to end: O(1) - instant (usually) */
+numbers.push(60);
+
+/* Insert in middle: O(n) - slow (must shift all elements after) */
+numbers.splice(2, 0, 25);  /* Insert 25 at index 2 */
+
+/* Search: O(n) - must check each element */
+const index = numbers.indexOf(30);  /* 3 */</code></pre>
+
+<h4>Linked Lists</h4>
+
+<p><strong>What they are:</strong> Nodes connected with pointers. Each node holds data and a reference to the next node.</p>
+
+<pre><code>class Node<T> {
+  data: T;
+  next: Node<T> | null = null;
+
+  constructor(data: T) {
+    this.data = data;
+  }
+}
+
+class LinkedList<T> {
+  head: Node<T> | null = null;
+
+  append(data: T): void {
+    const newNode = new Node(data);
+    if (!this.head) {
+      this.head = newNode;
+    } else {
+      let current = this.head;
+      while (current.next) {
+        current = current.next;
+      }
+      current.next = newNode;
+    }
+  }
+}</code></pre>
+
+<h4>Arrays vs Linked Lists</h4>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%;">
+  <tr style="background-color: #f2f2f2;">
+    <th>Operation</th>
+    <th>Array</th>
+    <th>Linked List</th>
+  </tr>
+  <tr>
+    <td>Access by index</td>
+    <td>O(1) - Fast</td>
+    <td>O(n) - Slow</td>
+  </tr>
+  <tr>
+    <td>Insert at end</td>
+    <td>O(1)</td>
+    <td>O(n)</td>
+  </tr>
+  <tr>
+    <td>Insert in middle</td>
+    <td>O(n)</td>
+    <td>O(1) - if you have pointer</td>
+  </tr>
+  <tr>
+    <td>Delete from middle</td>
+    <td>O(n)</td>
+    <td>O(1) - if you have pointer</td>
+  </tr>
+  <tr>
+    <td>Memory</td>
+    <td>Contiguous</td>
+    <td>Scattered</td>
+  </tr>
+</table>
+
+<p><strong>When to use:</strong> Use arrays for quick access. Use linked lists for frequent insertions/deletions in the middle.</p>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

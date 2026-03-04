@@ -1,0 +1,45 @@
+<h3>API Design Patterns</h3>
+
+<p><strong>Chapter Overview:</strong> Design APIs that are intuitive, secure, versioned, and scalable. REST principles, error handling, rate limiting, and pagination.</p>
+
+<h4>RESTful Design Principles</h4>
+
+<pre><code>/* Resources vs Actions */
+GOOD: GET /users (get all users)
+BAD:  GET /getAllUsers
+
+GOOD: POST /users (create user)
+BAD:  POST /createUser
+
+GOOD: GET /users/42 (get user 42)
+BAD:  GET /getUser?id=42
+
+GOOD: PUT /users/42 (update user 42)
+BAD:  POST /updateUser
+
+GOOD: DELETE /users/42 (delete user 42)
+BAD:  POST /deleteUser?id=42</code></pre>
+
+<h4>HTTP Status Codes</h4>
+
+<ul>
+  <li>2xx: Success (200 OK, 201 Created)</li>
+  <li>3xx: Redirect (301 Moved)</li>
+  <li>4xx: Client error (400 Bad Request, 404 Not Found)</li>
+  <li>5xx: Server error (500 Internal Server Error)</li>
+</ul>
+
+<h4>Error Responses</h4>
+
+<pre><code>/* Good error response */
+{
+  "status": "error",
+  "code": "INVALID_EMAIL",
+  "message": "Email format is invalid",
+  "details": {
+    "field": "email",
+    "value": "not-an-email"
+  }
+}</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

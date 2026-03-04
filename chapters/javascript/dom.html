@@ -1,0 +1,112 @@
+<h3>DOM Manipulation</h3>
+<p>The DOM (Document Object Model) represents the HTML structure as a tree. JavaScript allows you to manipulate it to change page content dynamically.</p>
+
+<h4>Selecting Elements</h4>
+
+<pre><code>// By ID
+let header = document.getElementById('header');
+
+// By class
+let buttons = document.getElementsByClassName('button');
+
+// By tag
+let paragraphs = document.getElementsByTagName('p');
+
+// Using selectors (modern)
+let firstButton = document.querySelector('.button');
+let allButtons = document.querySelectorAll('.button');</code></pre>
+
+<h4>Changing Content</h4>
+
+<pre><code>let element = document.getElementById('message');
+
+// Change text
+element.textContent = 'New text here';
+
+// Change HTML
+element.innerHTML = '&lt;strong&gt;Bold text&lt;/strong&gt;';
+
+// Be careful with innerHTML - XSS risk!
+// Prefer textContent for user input</code></pre>
+
+<h4>Changing Attributes</h4>
+
+<pre><code>let image = document.querySelector('img');
+
+// Get attribute
+image.getAttribute('src');
+
+// Set attribute
+image.setAttribute('src', 'new-image.jpg');
+image.src = 'new-image.jpg'; // Direct access
+
+// Check attribute
+image.hasAttribute('alt');
+
+// Remove attribute
+image.removeAttribute('alt');</code></pre>
+
+<h4>Changing Classes</h4>
+
+<pre><code>let button = document.getElementById('myButton');
+
+// Add class
+button.classList.add('active');
+
+// Remove class
+button.classList.remove('disabled');
+
+// Toggle class
+button.classList.toggle('highlighted');
+
+// Check class
+button.classList.contains('active'); // true/false</code></pre>
+
+<h4>Changing Styles</h4>
+
+<pre><code>let box = document.getElementById('box');
+
+// Direct styles
+box.style.backgroundColor = 'red';
+box.style.width = '200px';
+box.style.display = 'none';
+
+// Computed styles (read-only)
+let color = window.getComputedStyle(box).backgroundColor;</code></pre>
+
+<h4>Creating and Adding Elements</h4>
+
+<pre><code>// Create element
+let newParagraph = document.createElement('p');
+newParagraph.textContent = 'New paragraph';
+newParagraph.className = 'intro';
+
+// Add to DOM
+document.body.appendChild(newParagraph);
+
+// Insert before
+let reference = document.getElementById('header');
+document.body.insertBefore(newParagraph, reference);
+
+// Remove element
+newParagraph.remove();
+parent.removeChild(child);</code></pre>
+
+<h4>Navigation</h4>
+
+<pre><code>let element = document.querySelector('#main');
+
+// Parent
+element.parentElement;
+
+// Children
+element.children;
+element.firstElementChild;
+element.lastElementChild;
+
+// Siblings
+element.nextElementSibling;
+element.previousElementSibling;</code></pre>
+
+<p>DOM manipulation is how JavaScript makes pages interactive and dynamic!</p>
+

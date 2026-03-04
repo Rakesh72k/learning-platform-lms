@@ -1,0 +1,104 @@
+<h3>CSS Variables</h3>
+<p>CSS Variables (Custom Properties) allow you to define reusable values, making your stylesheets more maintainable and flexible.</p>
+
+<h4>Defining Variables</h4>
+
+<pre><code>:root {
+  --primary-color: #0066cc;
+  --secondary-color: #ff6b35;
+  --spacing-unit: 8px;
+  --border-radius: 6px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Local scope */
+.button {
+  --padding: 12px;
+}</code></pre>
+
+<h4>Using Variables</h4>
+
+<pre><code>body {
+  background-color: var(--primary-color);
+}
+
+h1 {
+  color: var(--primary-color);
+  margin: calc(var(--spacing-unit) * 2);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+button {
+  background-color: var(--secondary-color);
+  padding: var(--padding);
+}</code></pre>
+
+<h4>Fallback Values</h4>
+
+<pre><code>/* Use fallback if variable doesn't exist */
+h1 {
+  color: var(--primary-color, blue);
+  /* Uses blue if --primary-color is not defined */
+}</code></pre>
+
+<h4>Dynamic Variables with JavaScript</h4>
+
+<pre><code>/* CSS */
+:root {
+  --text-color: #000;
+  --bg-color: #fff;
+}
+
+/* JavaScript */
+document.documentElement.style.setProperty('--text-color', '#fff');
+document.documentElement.style.setProperty('--bg-color', '#000');</code></pre>
+
+<h4>Theme Example</h4>
+
+<pre><code>:root {
+  --primary: #0066cc;
+  --text: #1a1a1a;
+  --bg: #ffffff;
+}
+
+html.dark-mode {
+  --primary: #0099ff;
+  --text: #ecf0f1;
+  --bg: #1a1a2e;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+}</code></pre>
+
+<h4>Advanced Features</h4>
+
+<pre><code>/* Calc with variables */
+.container {
+  width: calc(100% - var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 3);
+}
+
+/* Media query variables */
+@media (max-width: 768px) {
+  :root {
+    --padding: 10px;
+    --font-size: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --padding: 20px;
+    --font-size: 18px;
+  }
+}</code></pre>
+
+<p>CSS Variables make your stylesheets DRY and easier to maintain!</p>
+

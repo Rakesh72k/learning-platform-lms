@@ -1,0 +1,47 @@
+<h3>Microservices Architecture</h3>
+
+<p><strong>Chapter Overview:</strong> Break monolithic applications into independent services. Each service owns its data and logic. Benefits: scalability, independent deployment. Challenges: network complexity, eventual consistency.</p>
+
+<h4>Monolith vs Microservices</h4>
+
+<p><strong>Monolithic Architecture:</strong></p>
+<ul>
+  <li>Single codebase, single database</li>
+  <li>Deploy entire application for one change</li>
+  <li>Simple to start, scaling is hard</li>
+  <li>Technology locked in (can't easily try new languages)</li>
+</ul>
+
+<p><strong>Microservices:</strong></p>
+<ul>
+  <li>Multiple services, multiple databases</li>
+  <li>Deploy only changed service</li>
+  <li>Complex to manage, but highly scalable</li>
+  <li>Each service can use different tech</li>
+</ul>
+
+<h4>Example: E-commerce System</h4>
+
+<pre><code>/* Microservices: */
+- User Service (handles profiles, authentication)
+- Product Service (catalog, inventory)
+- Order Service (manages orders)
+- Payment Service (integration with payment gateway)
+- Shipping Service (tracks shipments)
+
+Each service:
+- Has its own database
+- Communicates via REST API or message queue
+- Can be deployed independently
+- Can scale independently</code></pre>
+
+<h4>Challenges</h4>
+
+<ul>
+  <li>Network latency (services call each other over network)</li>
+  <li>Eventual consistency  (data not immediately consistent across services)</li>
+  <li>Complex debugging (trace request through multiple services)</li>
+  <li>Deployment complexity (orchestrate many services)</li>
+</ul>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

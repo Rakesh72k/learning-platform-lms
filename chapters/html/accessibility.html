@@ -1,0 +1,49 @@
+<h3>Accessibility Basics</h3>
+<p>Accessible HTML ensures that everyone, including people with disabilities, can use your website.</p>
+
+<h4>Key Accessibility Principles</h4>
+<ul>
+  <li>Use semantic HTML elements</li>
+  <li>Provide alt text for images</li>
+  <li>Use labels for form inputs</li>
+  <li>Ensure keyboard navigation</li>
+  <li>Use proper heading hierarchy</li>
+</ul>
+
+<h4>Alt Text for Images</h4>
+
+<pre><code>&lt;!-- Good --&gt;
+&lt;img src="cat.jpg" alt="Orange cat sitting on a sunny windowsill"&gt;
+
+&lt;!-- Bad --&gt;
+&lt;img src="cat.jpg" alt="image"&gt;</code></pre>
+
+<h4>Form Labels</h4>
+
+<pre><code>&lt;!-- Good accessibility --&gt;
+&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+&lt;!-- Poor accessibility --&gt;
+Email: &lt;input type="email"&gt;</code></pre>
+
+<h4>Semantic HTML</h4>
+
+<pre><code>&lt;!-- Good: Semantic --&gt;
+&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;
+
+&lt;!-- Poor: Generic --&gt;
+&lt;div id="header"&gt;...&lt;/div&gt;
+&lt;div id="nav"&gt;...&lt;/div&gt;</code></pre>
+
+<h4>ARIA Attributes</h4>
+
+<pre><code>&lt;button aria-label="Close menu"&gt;×&lt;/button&gt;
+&lt;div role="alert"&gt;Error message&lt;/div&gt;
+&lt;img alt="Logo" role="img"&gt;</code></pre>
+
+<p>Accessibility should be built in from the start, not added later!</p>
+

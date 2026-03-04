@@ -1,0 +1,84 @@
+<h3>Pseudo-classes and Pseudo-elements</h3>
+<p>Pseudo-classes and pseudo-elements allow you to select and style specific parts of elements or states.</p>
+
+<h4>Link Pseudo-classes</h4>
+
+<pre><code>a:link { color: blue; } /* Unvisited link */
+a:visited { color: purple; } /* Visited link */
+a:hover { color: red; } /* Mouse over */
+a:active { color: orange; } /* Being clicked */</code></pre>
+
+<h4>UI Pseudo-classes</h4>
+
+<pre><code>input:focus { border-color: blue; outline: 2px solid blue; }
+input:disabled { opacity: 0.6; cursor: not-allowed; }
+input:checked { background-color: green; }
+input:valid { border-color: green; }
+input:invalid { border-color: red; }
+input:required { border-color: orange; }
+button:hover:active { transform: scale(0.95); }</code></pre>
+
+<h4>Structural Pseudo-classes</h4>
+
+<pre><code>li:first-child { font-weight: bold; }
+li:last-child { margin-bottom: 0; }
+li:nth-child(2) { color: blue; }
+li:nth-child(odd) { background: #f5f5f5; }
+li:nth-child(3n) { background: yellow; }
+li:only-child { color: red; }
+p:empty { display: none; }
+div:not(.hidden) { display: block; }</code></pre>
+
+<h4>Pseudo-elements</h4>
+
+<pre><code>/* Add content before element */
+h2::before {
+  content: "→ ";
+  color: red;
+}
+
+/* Add content after element */
+p::after {
+  content: " ✓";
+  color: green;
+}
+
+/* Style first letter */
+p::first-letter {
+  font-size: 200%;
+  font-weight: bold;
+}
+
+/* Style first line */
+p::first-line {
+  font-weight: bold;
+  color: blue;
+}
+
+/* Style selected text */
+p::selection {
+  background: yellow;
+  color: black;
+}
+
+/* Style placeholder */
+input::placeholder {
+  color: #999;
+  font-style: italic;
+}</code></pre>
+
+<h4>Target Pseudo-class</h4>
+
+<pre><code>/* Styles element when targeted by URL fragment */
+p:target {
+  background: yellow;
+  animation: highlight 1s;
+}
+
+@keyframes highlight {
+  from { background: yellow; }
+  to { background: transparent; }
+}</code></pre>
+
+<p>Master pseudo-classes and pseudo-elements for powerful CSS selectors!</p>
+

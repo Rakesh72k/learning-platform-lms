@@ -1,0 +1,85 @@
+<h3>Git Hooks for Automation</h3>
+
+<p>Git hooks are scripts that run at specific points in the Git workflow. They automate tasks like checking code quality before committing.</p>
+
+<h4>Common Hooks</h4>
+
+<table>
+  <tr>
+    <th>Hook</th>
+    <th>When It Runs</th>
+    <th>Use Case</th>
+  </tr>
+  <tr>
+    <td>pre-commit</td>
+    <td>Before commit is created</td>
+    <td>Lint code, run tests</td>
+  </tr>
+  <tr>
+    <td>commit-msg</td>
+    <td>When commit message is written</td>
+    <td>Validate message format</td>
+  </tr>
+  <tr>
+    <td>post-commit</td>
+    <td>After commit is created</td>
+    <td>Notifications</td>
+  </tr>
+  <tr>
+    <td>pre-push</td>
+    <td>Before push to remote</td>
+    <td>Run final checks</td>
+  </tr>
+  <tr>
+    <td>post-merge</td>
+    <td>After merge completes</td>
+    <td>Update dependencies</td>
+  </tr>
+</table>
+
+<h4>Creating Hooks</h4>
+
+<pre><code>/* .git/hooks/pre-commit */
+#!/bin/bash
+
+echo "Running linter..."
+npm run lint
+
+if [ $? -ne 0 ]; then
+  echo "Linting failed, aborting commit"
+  exit 1
+fi
+
+echo "lint passed"
+exit 0
+
+/* Make executable */
+chmod +x .git/hooks/pre-commit
+
+/* Using Husky for easier management */
+npm install husky
+npx husky install
+npx husky add .husky/pre-commit "npm run lint"</code></pre>
+
+<h4>Commit Message Hook</h4>
+
+<pre><code>/* .github/hooks/commit-msg */
+#!/bin/bash
+
+MSG=$(cat $1)
+
+/* Enforce format: type: description */
+if ! [[ $MSG =~ ^(feat|fix|docs|style|refactor|test|chore): ]]; then
+  echo "Commit message must start with type: (feat|fix|docs|style|refactor|test|chore)"
+  exit 1
+fi</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use Husky for consistent hooks across team</li>
+  <li>Keep hooks fast (they block operations)</li>
+  <li>Document hooks in README</li>
+  <li>Don't bypass hooks unnecessarily (git commit --no-verify)</li>
+  <li>Version control hooks in repo</li>
+</ul>

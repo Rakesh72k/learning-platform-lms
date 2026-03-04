@@ -1,0 +1,53 @@
+<h3>HTML Forms</h3>
+<p>Forms allow users to input data on your website. They're essential for contact pages, login screens, surveys, and much more.</p>
+
+<h4>The Form Element</h4>
+<p>All form inputs must be wrapped in a <code>&lt;form&gt;</code> element:</p>
+
+<pre><code>&lt;form action="/submit" method="POST"&gt;
+  &lt;!-- Form inputs go here --&gt;
+&lt;/form&gt;</code></pre>
+
+<h4>Common Form Elements</h4>
+
+<pre><code>&lt;label for="username"&gt;Username:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;
+
+&lt;label for="password"&gt;Password:&lt;/label&gt;
+&lt;input type="password" id="password" name="password"&gt;
+
+&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+&lt;textarea name="message" rows="4"&gt;&lt;/textarea&gt;
+
+&lt;input type="checkbox" id="agree"&gt;
+&lt;label for="agree"&gt;I agree&lt;/label&gt;
+
+&lt;input type="radio" name="choice" value="yes"&gt;
+&lt;input type="radio" name="choice" value="no"&gt;
+
+&lt;select name="country"&gt;
+  &lt;option&gt;Select a country&lt;/option&gt;
+  &lt;option&gt;USA&lt;/option&gt;
+  &lt;option&gt;Canada&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;button type="submit"&gt;Submit&lt;/button&gt;</code></pre>
+
+<h4>Input Types</h4>
+<ul>
+  <li><code>text</code> - Single line text</li>
+  <li><code>email</code> - Email validation</li>
+  <li><code>password</code> - Hidden text input</li>
+  <li><code>number</code> - Numeric input</li>
+  <li><code>date</code> - Date picker</li>
+  <li><code>checkbox</code> - Multiple selections</li>
+  <li><code>radio</code> - Single selection</li>
+  <li><code>submit</code> - Submit button</li>
+  <li><code>reset</code> - Reset form</li>
+  <li><code>file</code> - File upload</li>
+</ul>
+
+<p>Try creating a simple contact form using the 'Try It' editor!</p>
+

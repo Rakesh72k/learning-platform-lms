@@ -1,0 +1,66 @@
+<h3>Express.js Basics</h3>
+<p>Express is a lightweight framework for building web servers and APIs with Node.js. It simplifies HTTP handling and routing.</p>
+
+<h4>What is Express?</h4>
+
+<ul>
+  <li><strong>Web Framework:</strong> Build servers and APIs</li>
+  <li><strong>Minimal:</strong> Simple and lightweight</li>
+  <li><strong>Routing:</strong> Handle different URLs and methods</li>
+  <li><strong>Middleware:</strong> Process requests and responses</li>
+  <li><strong>Popular:</strong> Most used Node.js framework</li>
+</ul>
+
+<h4>Your First Express Server</h4>
+
+<pre><code>const express = require('express');
+const app = express();
+
+/* Simple route */
+app.get('/', (req, res) => {
+  res.send('Hello, World!');
+});
+
+/* Start server */
+app.listen(3000, () => {
+  console.log('Server on http://localhost:3000');
+});</code></pre>
+
+<h4>Routing</h4>
+
+<pre><code>/* GET request */
+app.get('/users', (req, res) => {
+  res.json([{ id: 1, name: 'John' }]);
+});
+
+/* POST request */
+app.post('/users', (req, res) => {
+  res.json({ message: 'User created' });
+});
+
+/* URL parameters */
+app.get('/users/:id', (req, res) => {
+  res.json({ id: req.params.id });
+});
+
+/* Query parameters */
+app.get('/search', (req, res) => {
+  const q = req.query.q;
+  res.json({ query: q });
+});</code></pre>
+
+<h4>Middleware</h4>
+
+<pre><code>/* Logging middleware */
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.path}`);
+  next();
+});
+
+/* JSON parsing */
+app.use(express.json());
+
+/* Static files */
+app.use(express.static('public'));</code></pre>
+
+<p>Express makes building APIs simple and powerful!</p>

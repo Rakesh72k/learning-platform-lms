@@ -1,0 +1,175 @@
+<h3>Deployment Strategies for Node.js</h3>
+
+<p>Deploying Node.js applications requires careful planning for performance, reliability, and scalability. This chapter covers deployment strategies, platforms, and best practices.</p>
+
+<h4>Deployment Platforms</h4>
+
+<table>
+  <tr>
+    <th>Platform</th>
+    <th>Type</th>
+    <th>Best For</th>
+  </tr>
+  <tr>
+    <td>Heroku</td>
+    <td>PaaS</td>
+    <td>Quick deployment, hobby projects</td>
+  </tr>
+  <tr>
+    <td>DigitalOcean</td>
+    <td>VPS</td>
+    <td>Good price/performance ratio</td>
+  </tr>
+  <tr>
+    <td>AWS EC2</td>
+    <td>IaaS</td>
+    <td>Scalable, production apps</td>
+  </tr>
+  <tr>
+    <td>Vercel</td>
+    <td>Serverless</td>
+    <td>Serverless functions, Next.js</td>
+  </tr>
+  <tr>
+    <td>Docker/Kubernetes</td>
+    <td>Containers</td>
+    <td>Large-scale production</td>
+  </tr>
+</table>
+
+<h4>Process Managers</h4>
+
+<pre><code>/* PM2: Production process manager */
+pm2 start app.js
+pm2 list           /* Show running processes */
+pm2 stop 0         /* Stop process */
+pm2 restart all    /* Restart all */
+pm2 logs           /* View logs */
+
+/* Config file: ecosystem.config.js */
+module.exports = {
+  apps: [{
+    name: 'myapp',
+    script: './app.js',
+    instances: 'max',    /* Use all CPU cores */
+    exec_mode: 'cluster',
+    env: {
+      NODE_ENV: 'production',
+      PORT: 3000
+    }
+  }]
+};
+
+pm2 start ecosystem.config.js</code></pre>
+
+<h4>Environment Variables</h4>
+
+<pre><code>/* .env file */
+NODE_ENV=production
+PORT=3000
+DATABASE_URL=postgres://user:pass@localhost/db
+JWT_SECRET=your-secret-key
+API_KEY=example-key
+
+/* app.js */
+require('dotenv').config();
+
+const port = process.env.PORT || 3000;
+const dbUrl = process.env.DATABASE_URL;
+
+app.listen(port, () => {
+  console.log(\`Server on port \${port}\`);
+});</code></pre>
+
+<h4>Docker Containerization</h4>
+
+<pre><code>/* Dockerfile */
+FROM node:16-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]
+
+/* Build image */
+docker build -t myapp .
+
+/* Run container */
+docker run -p 3000:3000 myapp
+
+/* Docker Compose: docker-compose.yml */
+version: '3'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgres://...
+    depends_on:
+      - db
+  
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_PASSWORD: password
+
+/* Run: docker-compose up */</code></pre>
+
+<h4>Monitoring and Logging</h4>
+
+<pre><code>/* Winston logging */
+const winston = require('winston');
+
+const logger = winston.createLogger({
+  level: 'info',
+  format: winston.format.json(),
+  transports: [
+    new winston.transports.File({ filename: 'error.log', level: 'error' }),
+    new winston.transports.File({ filename: 'combined.log' })
+  ]
+});
+
+logger.info('Server started');
+logger.error('Database connection failed', error);
+
+/* Health check endpoint */
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', uptime: process.uptime() });
+});</code></pre>
+
+<h4>Performance Considerations</h4>
+
+<ul>
+  <li>Enable clustering to use multiple CPU cores</li>
+  <li>Use compression middleware (gzip)</li>
+  <li>Set up reverse proxy (Nginx)</li>
+  <li>Cache frequently accessed data</li>
+  <li>Use CDN for static assets</li>
+  <li>Monitor CPU and memory usage</li>
+  <li>Set up automatic restart on crash</li>
+  <li>Load balance between multiple instances</li>
+</ul>
+
+<h4>Deployment Checklist</h4>
+
+<ul>
+  <li>☐ Environment variables configured</li>
+  <li>☐ Database migrations run</li>
+  <li>☐ Tests passing</li>
+  <li>☐ Dependencies optimized (no dev deps in production)</li>
+  <li>☐ Error handling in place</li>
+  <li>☐ Logging configured</li>
+  <li>☐ Health check endpoint working</li>
+  <li>☐ Process manager running</li>
+  <li>☐ Backups configured</li>
+  <li>☐ Monitoring set up</li>
+</ul>

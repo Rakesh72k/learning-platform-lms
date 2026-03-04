@@ -1,0 +1,27 @@
+<h3>Enums: Creating Named Constants</h3>
+
+<p><strong>Chapter Overview:</strong> Enums allow you to define a set of named constants. Use them for status values, direction constants, or any fixed set of options.</p>
+
+<pre><code>enum Direction {
+  Up = 0,
+  Down = 1,
+  Left = 2,
+  Right = 3
+}
+
+function move(direction: Direction): void {
+  console.log(`Moving ${direction}`);
+}
+
+move(Direction.Up);  /* Moving 0 */
+move(Direction.Down);  /* Moving 1 */
+
+enum Status {
+  Pending = "pending",
+  Active = "active",
+  Inactive = "inactive"
+}
+
+const userStatus: Status = Status.Active;</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

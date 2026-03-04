@@ -1,0 +1,95 @@
+<h3>Media Queries</h3>
+<p>Media queries allow you to apply different styles based on device characteristics like screen size, orientation, and more.</p>
+
+<h4>Basic Media Queries</h4>
+
+<pre><code>/* Max width */
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+}
+
+/* Min width */
+@media (min-width: 1200px) {
+  body { font-size: 18px; }
+}
+
+/* Range */
+@media (min-width: 480px) and (max-width: 768px) {
+  body { font-size: 16px; }
+}</code></pre>
+
+<h4>Common Breakpoints</h4>
+
+<pre><code>/* Mobile */
+@media (min-width: 320px) and (max-width: 480px) { }
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) { }
+
+/* Tablet landscape */
+@media (min-width: 769px) and (max-width: 1024px) { }
+
+/* Desktop */
+@media (min-width: 1025px) { }</code></pre>
+
+<h4>Orientation</h4>
+
+<pre><code>/* Portrait (height > width) */
+@media (orientation: portrait) {
+  body { width: 100%; }
+}
+
+/* Landscape (width > height) */
+@media (orientation: landscape) {
+  body { width: 100%; }
+}</code></pre>
+
+<h4>Other Media Features</h4>
+
+<pre><code>/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a1a; color: white; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* High DPI screens */
+@media (min-resolution: 192dpi) {
+  img { max-width: 100%; }
+}
+
+/* Hover capability */
+@media (hover: hover) {
+  a:hover { text-decoration: underline; }
+}</code></pre>
+
+<h4>Mobile-First Example</h4>
+
+<pre><code>/* Mobile first */
+body {
+  font-size: 14px;
+  padding: 10px;
+}
+
+.container {
+  display: block;
+  width: 100%;
+}
+
+/* Enhance for tablet */
+@media (min-width: 768px) {
+  body { font-size: 16px; padding: 20px; }
+  .container { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* Enhance for desktop */
+@media (min-width: 1200px) {
+  body { font-size: 18px; padding: 40px; }
+  .container { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+
+<p>Media queries are essential for creating responsive, adaptive websites!</p>
+

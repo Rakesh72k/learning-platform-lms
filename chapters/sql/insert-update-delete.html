@@ -1,0 +1,58 @@
+<h3>SQL Inserting, Updating, Deleting</h3>
+<p>Modify data in your database with INSERT, UPDATE, and DELETE operations.</p>
+
+<h4>Precautions First</h4>
+
+<pre><code>/* IMPORTANT: Always backup first! */
+/* Test with SELECT first before DELETE/UPDATE */
+SELECT * FROM users WHERE id = 5;  /* SELECT first */
+DELETE FROM users WHERE id = 5;    /* Then DELETE */</code></pre>
+
+<h4>INSERT INTO</h4>
+
+<pre><code>/* Insert single row */
+INSERT INTO users (name, email, age)
+VALUES ('John', 'john@example.com', 25);
+
+/* Insert multiple rows */
+INSERT INTO users (name, email) VALUES
+('Jane', 'jane@example.com'),
+('Bob', 'bob@example.com'),
+('Alice', 'alice@example.com');
+
+/* If column has default value, can omit */
+INSERT INTO users (name, email) VALUES ('Tom', 'tom@example.com');</code></pre>
+
+<h4>UPDATE</h4>
+
+<pre><code>/* Update single column */
+UPDATE users SET age = 26 WHERE name = 'John';
+
+/* Update multiple columns */
+UPDATE users SET age = 30, status = 'inactive' WHERE id = 5;
+
+/* Math operations */
+UPDATE users SET salary = salary + 5000 WHERE department = 'Sales';</code></pre>
+
+<h4>DELETE</h4>
+
+<pre><code>/* Delete specific row - always use WHERE! */
+DELETE FROM users WHERE id = 5;
+
+/* Delete multiple rows */
+DELETE FROM users WHERE age < 18;
+
+/* Revert: Add deleted flag instead */
+UPDATE users SET deleted = TRUE WHERE id = 5;</code></pre>
+
+<h4>Important Safety Tips</h4>
+
+<ul>
+  <li><strong>Always use WHERE:</strong> Specify exactly what to modify</li>
+  <li><strong>Test first:</strong> SELECT before DELETE/UPDATE</li>
+  <li><strong>Backup data:</strong> Before bulk operations</li>
+  <li><strong>Transactions:</strong> Group related changes</li>
+  <li><strong>Soft delete:</strong> Mark as deleted, don't actually delete</li>
+</ul>
+
+<p>Data modification is powerful - use carefully!</p>

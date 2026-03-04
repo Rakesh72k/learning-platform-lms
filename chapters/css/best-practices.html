@@ -1,0 +1,108 @@
+<h3>CSS Best Practices</h3>
+<p>Following best practices ensures your CSS is maintainable, performant, and scalable.</p>
+
+<h4>Naming Conventions</h4>
+
+<pre><code>/* Use descriptive class names */
+.primary-button { }
+.error-message { }
+.header-nav { }
+
+/* BEM Methodology */
+.card { }
+.card__title { }
+.card__description { }
+.card--featured { }
+
+/* Avoid */
+.red-text { } /* Describes appearance */
+.box1 { } /* Too generic */
+.abc { } /* Cryptic */</code></pre>
+
+<h4>Organization</h4>
+
+<pre><code>/* Group related styles */
+
+/* 1. Variables */
+:root { --primary: #0066cc; }
+
+/* 2. Base styles */
+body { font-family: sans-serif; }
+h1, h2, h3 { font-weight: 700; }
+
+/* 3. Components */
+.button { padding: 12px; }
+.card { border-radius: 8px; }
+
+/* 4. Layout */
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* 5. Media queries */
+@media (max-width: 768px) { }</code></pre>
+
+<h4>Performance Tips</h4>
+<ul>
+  <li>Use classes instead of IDs for styling</li>
+  <li>Avoid overly specific selectors</li>
+  <li>Don't use !important (use specificity instead)</li>
+  <li>Minimize CSS file size</li>
+  <li>Use shorthand properties</li>
+  <li>Avoid inline styles</li>
+</ul>
+
+<h4>Specificity</h4>
+
+<pre><code>/* Low specificity (preferred) */
+.button { padding: 12px; }
+
+/* Medium specificity */
+.header .button { padding: 12px; }
+
+/* High specificity (avoid) */
+div.container div.header button.primary { padding: 12px; }
+
+/* Don't use !important */
+.button { padding: 12px !important; } /* Bad */</code></pre>
+
+<h4>Maintainability</h4>
+
+<pre><code>/* Add comments */
+/* Main navigation styling */
+.nav { }
+
+/* Use consistent formatting */
+.button {
+  padding: 12px 24px;
+  background-color: #0066cc;
+  border: none;
+  border-radius: 6px;
+}
+
+/* One property per line for readability */</code></pre>
+
+<h4>Common Mistakes</h4>
+
+<pre><code>/* Bad: Inline styles */
+&lt;h1 style="color: blue; font-size: 28px;"&gt;
+
+/* Good: Use classes */
+&lt;h1 class="page-title"&gt;
+
+/* Bad: Multiple ID selectors */
+#header { }
+#nav { }
+
+/* Good: Use classes */
+.header { }
+.nav { }</code></pre>
+
+<h4>Tools and Resources</h4>
+<ul>
+  <li><strong>Prettier:</strong> Auto-format CSS</li>
+  <li><strong>ESLint:</strong> Find CSS issues</li>
+  <li><strong>PostCSS:</strong> Transform CSS</li>
+  <li><strong>SASS/SCSS:</strong> Advanced CSS</li>
+</ul>
+
+<p>Writing clean, maintainable CSS is a sign of a professional developer!</p>
+

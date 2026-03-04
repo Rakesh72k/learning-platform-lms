@@ -1,0 +1,47 @@
+<h3>Links and Navigation</h3>
+<p>Links connect web pages together. The anchor element <code>&lt;a&gt;</code> is one of the most important elements in HTML.</p>
+
+<h4>Basic Links</h4>
+
+<pre><code>&lt;a href="https://example.com"&gt;External link&lt;/a&gt;
+&lt;a href="about.html"&gt;Relative link&lt;/a&gt;
+&lt;a href="#section"&gt;Jump to section&lt;/a&gt;
+&lt;a href="mailto:email@example.com"&gt;Send email&lt;/a&gt;
+&lt;a href="tel:+1234567890"&gt;Call us&lt;/a&gt;</code></pre>
+
+<h4>Link Attributes</h4>
+<ul>
+  <li><strong>href:</strong> Link destination (required)</li>
+  <li><strong>target:</strong> Where to open link (_blank, _self, _parent, _top)</li>
+  <li><strong>title:</strong> Tooltip text</li>
+  <li><strong>rel:</strong> Relationship to target (nofollow, external, etc.)</li>
+</ul>
+
+<h4>Navigation Example</h4>
+
+<pre><code>&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+<h4>Opening in New Tab</h4>
+
+<pre><code>&lt;a href="https://example.com" target="_blank"&gt;
+  Open in new tab
+&lt;/a&gt;</code></pre>
+
+<h4>Internal Navigation</h4>
+
+<pre><code>&lt;!-- Link to section --&gt;
+&lt;a href="#contact"&gt;Jump to contact&lt;/a&gt;
+
+&lt;!-- Section with matching ID --&gt;
+&lt;section id="contact"&gt;
+  &lt;h2&gt;Contact Us&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+
+<p>Links can also contain images and other elements for more creative navigation designs!</p>
+

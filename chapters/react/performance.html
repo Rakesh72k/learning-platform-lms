@@ -1,0 +1,164 @@
+<h3>React Performance Optimization</h3>
+
+<p>React applications can become slow as they grow. Performance optimization techniques help ensure your app remains responsive even with complex UIs and large datasets.</p>
+
+<h4>React.memo - Prevent Unnecessary Re-renders</h4>
+
+<pre><code>/* Without memo - rerenders even when props don't change */
+function UserCard({ user, onDelete }) {
+  console.log('UserCard rendered');
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{user.name}&lt;/p&gt;
+      &lt;button onClick={() => onDelete(user.id)}&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* With memo - only rerenders if props change */
+const MemoizedUserCard = React.memo(UserCard);
+
+/* Function reference changes every render, forcing rerender */
+function App() {
+  const [users, setUsers] = useState([...]);
+  
+  return (
+    &lt;&gt;
+      {users.map(user => (
+        &lt;MemoizedUserCard 
+          key={user.id} 
+          user={user}
+          onDelete={(id) => setUsers(users.filter(u => u.id !== id))}
+        /&gt;
+      ))}
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>useCallback - Memoize Functions</h4>
+
+<pre><code>import { useCallback } from 'react';
+
+function App() {
+  const [users, setUsers] = useState([...]);
+  
+  /* Without useCallback - new function every render */
+  /*const handleDelete = (id) => {
+    setUsers(users.filter(u => u.id !== id));
+  };*/
+  
+  /* With useCallback - stable function reference */
+  const handleDelete = useCallback((id) => {
+    setUsers(prev => prev.filter(u => u.id !== id));
+  }, []);
+  
+  return (
+    &lt;&gt;
+      {users.map(user => (
+        &lt;MemoizedUserCard 
+          key={user.id} 
+          user={user}
+          onDelete={handleDelete}  /* Stable reference */
+        /&gt;
+      ))}
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>useMemo - Memoize Values</h4>
+
+<pre><code>import { useMemo } from 'react';
+
+function UserList({ users, sortBy }) {
+  /* Expensive computation */
+  const sortedUsers = useMemo(() => {
+    console.log('Sorting users...');
+    return [...users].sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.localeCompare(b.name);
+      } else if (sortBy === 'age') {
+        return a.age - b.age;
+      }
+      return 0;
+    });
+  }, [users, sortBy]);
+  
+  return (
+    &lt;ul&gt;
+      {sortedUsers.map(user => (
+        &lt;li key={user.id}&gt;{user.name} - {user.age}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<h4>Code Splitting with React.lazy</h4>
+
+<pre><code>import { lazy, Suspense } from 'react';
+
+/* Load component only when needed */
+const HeavyComponent = lazy(() => import('./HeavyComponent'));
+const AdminPanel = lazy(() => import('./AdminPanel'));
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+      &lt;Route 
+        path="/admin" 
+        element={
+          &lt;Suspense fallback={&lt;div&gt;Loading admin...&lt;/div&gt;}&gt;
+            &lt;AdminPanel /&gt;
+          &lt;/Suspense&gt;
+        } 
+      /&gt;
+      &lt;Route 
+        path="/heavy" 
+        element={
+          &lt;Suspense fallback={&lt;div&gt;Loading...&lt;/div&gt;}&gt;
+            &lt;HeavyComponent /&gt;
+          &lt;/Suspense&gt;
+        } 
+      /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+
+<h4>Virtual Lists for Large Data</h4>
+
+<pre><code>/* Install react-window */
+npm install react-window
+
+import { FixedSizeList } from 'react-window';
+
+function LargeUserList({ users }) {
+  const Row = ({ index, style }) => (
+    &lt;div style={style}&gt;
+      {users[index].name}
+    &lt;/div&gt;
+  );
+  
+  return (
+    &lt;FixedSizeList
+      height={600}
+      itemCount={users.length}
+      itemSize={35}
+      width="100%"
+    &gt;
+      {Row}
+    &lt;/FixedSizeList&gt;
+  );
+}</code></pre>
+
+<h4>Performance Best Practices</h4>
+
+<ul>
+  <li>Use React.memo for expensive components</li>
+  <li>Memoize callbacks with useCallback</li>
+  <li>Memoize computed values with useMemo</li>
+  <li>Use code splitting for large components</li>
+  <li>Implement virtual lists for huge datasets</li>
+  <li>Use Profiler to identify slow components</li>
+  <li>Avoid creating objects/functions in render</li>
+  <li>Minimize bundle size with tree shaking</li>
+</ul>

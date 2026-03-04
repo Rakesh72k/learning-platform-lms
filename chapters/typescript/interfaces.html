@@ -1,0 +1,121 @@
+<h3>Interfaces: Defining Object Contracts</h3>
+
+<p><strong>Chapter Overview:</strong> Interfaces are one of TypeScript's most powerful features. They define the shape and contract of objects, ensuring consistency across your codebase. This chapter covers interface syntax, extending interfaces, and real-world applications.</p>
+
+<hr>
+
+<h4>What Are Interfaces?</h4>
+
+<p>An interface defines what properties and methods an object must have. It's like a blueprint or contract:</p>
+
+<pre><code>interface User {
+  id: number;
+  name: string;
+  email: string;
+  isActive: boolean;
+}
+
+const user: User = {
+  id: 1,
+  name: "Alice",
+  email: "alice@example.com",
+  isActive: true
+};
+
+/* Missing property = ERROR */
+const incomplete: User = {
+  id: 1,
+  name: "Bob"
+  /* ERROR: email and isActive are missing */
+};</code></pre>
+
+<h4>Optional Properties with `?`</h4>
+
+<pre><code>interface UserProfile {
+  id: number;
+  name: string;
+  phone?: string;  /* Optional */
+  bio?: string;  /* Optional */
+}
+
+const profile1: UserProfile = {
+  id: 1,
+  name: "Alice"
+  /* phone and bio not required */
+};
+
+const profile2: UserProfile = {
+  id: 2,
+  name: "Bob",
+  phone: "555-1234"
+  /* bio still optional */
+};</code></pre>
+
+<h4>Methods in Interfaces</h4>
+
+<pre><code>interface Repository {
+  find(id: number): User | null;
+  save(user: User): void;
+  delete(id: number): boolean;
+}
+
+class UserRepository implements Repository {
+  find(id: number): User | null {
+    /* Implementation */
+    return null;
+  }
+
+  save(user: User): void {
+    /* Implementation */
+  }
+
+  delete(id: number): boolean {
+    /* Implementation */  
+    return true;
+  }
+}</code></pre>
+
+<h4>Extending Interfaces</h4>
+
+<pre><code>interface Animal {
+  name: string;
+  age: number;
+}
+
+interface Dog extends Animal {
+  breed: string;
+}
+
+const dog: Dog = {
+  name: "Rex",
+  age: 5,
+  breed: "Golden Retriever"
+};</code></pre>
+
+<h4>Real-World Example: API Response</h4>
+
+<pre><code>interface ApiResponse<T> {
+  status: "success" | "error";
+  data?: T;
+  error?: string;
+}
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+function handleResponse(response: ApiResponse<Product>): void {
+  if (response.status === "success" && response.data) {
+    console.log(`Product: ${response.data.name}, Price: $${response.data.price}`);
+  } else if (response.status === "error") {
+    console.log(`Error: ${response.error}`);
+  }
+}</code></pre>
+
+<h4>Summary</h4>
+
+<p>Interfaces define object contracts. Use them to enforce consistency. Optional properties use `?`. Methods can be defined in interfaces. Extend interfaces to create hierarchies. Next chapter: Classes and OOP.</p>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

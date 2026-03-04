@@ -1,0 +1,92 @@
+<h3>Events</h3>
+<p>Events are actions that happen on a page—clicks, typing, scrolling, etc. JavaScript responds to these events.</p>
+
+<h4>Adding Event Listeners</h4>
+
+<pre><code>// Option 1: addEventListener (recommended)
+button.addEventListener('click', function() {
+  console.log('Clicked!');
+});
+
+// Option 2: Inline (avoid in real code)
+&lt;button onclick="handleClick()"&gt;Click&lt;/button&gt;
+
+// Option 3: Property (avoid)
+button.onclick = function() {
+  console.log('Clicked!');
+};</code></pre>
+
+<h4>Common Events</h4>
+
+<pre><code>// Mouse events
+element.addEventListener('click', handler); // Click
+element.addEventListener('dblclick', handler); // Double click
+element.addEventListener('mouseover', handler); // Hover over
+element.addEventListener('mouseout', handler); // Hover away
+element.addEventListener('mousemove', handler); // Move mouse
+
+// Keyboard events
+element.addEventListener('keydown', handler); // Key pressed
+element.addEventListener('keyup', handler); // Key released
+element.addEventListener('keypress', handler); // Key typed
+
+// Form events
+input.addEventListener('focus', handler); // Focus
+input.addEventListener('blur', handler); // Lose focus
+input.addEventListener('change', handler); // Value changed
+form.addEventListener('submit', handler); // Submit
+
+// Other events
+element.addEventListener('scroll', handler); // Scroll
+window.addEventListener('resize', handler); // Window resized
+element.addEventListener('load', handler); // Fully loaded</code></pre>
+
+<h4>Event Objects</h4>
+
+<pre><code>button.addEventListener('click', function(event) {
+  console.log(event.type); // 'click'
+  console.log(event.target); // The element clicked
+  console.log(event.currentTarget); // The element with listener
+  console.log(event.clientX); // Mouse X position
+  console.log(event.clientY); // Mouse Y position
+  console.log(event.key); // Key pressed (for keyboard events)
+});</code></pre>
+
+<h4>Preventing Default Behavior</h4>
+
+<pre><code>// Prevent form submission
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+  // Handle form submission with JavaScript
+});
+
+// Prevent link navigation
+link.addEventListener('click', function(event) {
+  event.preventDefault();
+  // Handle custom logic
+});</code></pre>
+
+<h4>Event Delegation</h4>
+
+<pre><code>// Listen on parent, check target
+document.addEventListener('click', function(event) {
+  if (event.target.classList.contains('button')) {
+    console.log('Button clicked!');
+  }
+});
+
+// More efficient than adding listener to each button</code></pre>
+
+<h4>Removing Event Listeners</h4>
+
+<pre><code>function handleClick() {
+  console.log('Clicked!');
+}
+
+button.addEventListener('click', handleClick);
+
+// Remove listener
+button.removeEventListener('click', handleClick);</code></pre>
+
+<p>Events are the interactive layer of JavaScript. Mastering events makes your sites responsive and engaging!</p>
+

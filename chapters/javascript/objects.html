@@ -1,0 +1,104 @@
+<h3>Objects and Arrays</h3>
+<p>Objects and arrays are fundamental data structures for organizing and manipulating complex data in JavaScript.</p>
+
+<h4>Objects</h4>
+
+<pre><code>// Object literal
+let person = {
+  name: 'John',
+  age: 30,
+  email: 'john@example.com',
+  greet: function() {
+    return `Hello, I'm ${this.name}`;
+  }
+};
+
+// Accessing properties
+console.log(person.name); // John
+console.log(person['age']); // 30
+
+// Modifying properties
+person.age = 31;
+person['city'] = 'New York';
+
+// Adding new property
+person.job = 'Developer';</code></pre>
+
+<h4>Arrays</h4>
+
+<pre><code>// Array literal
+let colors = ['red', 'green', 'blue'];
+
+// Accessing elements
+console.log(colors[0]); // 'red'
+
+// Array length
+console.log(colors.length); // 3
+
+// Adding elements
+colors.push('yellow'); // Add to end
+colors.unshift('orange'); // Add to beginning
+colors[colors.length] = 'purple'; // Add to end
+
+// Removing elements
+colors.pop(); // Remove from end
+colors.shift(); // Remove from beginning</code></pre>
+
+<h4>Array Methods</h4>
+
+<pre><code>let numbers = [1, 2, 3, 4, 5];
+
+// forEach - iterate
+numbers.forEach(n => console.log(n * 2));
+
+// map - transform
+let doubled = numbers.map(n => n * 2);
+
+// filter - select
+let evens = numbers.filter(n => n % 2 === 0);
+
+// reduce - combine
+let sum = numbers.reduce((acc, n) => acc + n, 0);
+
+// find - find first match
+let firstEven = numbers.find(n => n % 2 === 0);
+
+// includes - check if exists
+console.log(numbers.includes(3)); // true</code></pre>
+
+<h4>Object Methods</h4>
+
+<pre><code>let user = {
+  name: 'John',
+  age: 30,
+  skills: ['HTML', 'CSS', 'JavaScript']
+};
+
+// Object.keys - get keys
+console.log(Object.keys(user)); // ['name', 'age', 'skills']
+
+// Object.values - get values
+console.log(Object.values(user)); // ['John', 30, [...]]
+
+// Object.entries - get key-value pairs
+console.log(Object.entries(user)); // [['name', 'John'], ...]
+
+// Object.assign - merge objects
+let newUser = Object.assign({}, user, { city: 'NYC' });</code></pre>
+
+<h4>Destructuring</h4>
+
+<pre><code>// Array destructuring
+let [first, second, ...rest] = [1, 2, 3, 4, 5];
+
+// Object destructuring
+let { name, age } = { name: 'John', age: 30, city: 'NYC' };
+let { name: userName } = user; // Rename property
+
+// Function parameters
+function printUser({ name, age }) {
+  console.log(`${name} is ${age}`);
+}</code></pre>
+
+<p>Objects and arrays are powerful tools for organizing and manipulating data!</p>
+

@@ -1,0 +1,131 @@
+<h3>Commit Messages and History</h3>
+
+<p>Clear commit messages and clean history make understanding code changes easier, enable better debugging, and help with project maintenance.</p>
+
+<h4>Commit Message Format</h4>
+
+<pre><code>/* Conventional Commits format */
+type(scope): subject
+
+body
+
+footer
+
+/* Example */
+feat(auth): add two-factor authentication
+
+Add support for time-based one-time passwords (TOTP) as second factor.
+Users can enable 2FA in account settings.
+
+Implements: #456
+Breaks: iOS app < 3.0</code></pre>
+
+<h4>Types and Scopes</h4>
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>feat</td>
+    <td>New feature</td>
+  </tr>
+  <tr>
+    <td>fix</td>
+    <td>Bug fix</td>
+  </tr>
+  <tr>
+    <td>docs</td>
+    <td>Documentation only</td>
+  </tr>
+  <tr>
+    <td>style</td>
+    <td>Code formatting (no logic change)</td>
+  </tr>
+  <tr>
+    <td>refactor</td>
+    <td>Code restructuring (no feature change)</td>
+  </tr>
+  <tr>
+    <td>test</td>
+    <td>Adding/updating tests</td>
+  </tr>
+  <tr>
+    <td>chore</td>
+    <td>Dependencies, build changes</td>
+  </tr>
+</table>
+
+<h4>Message Guidelines</h4>
+
+<pre><code>/* Good message */
+"fix(payment): handle expired credit cards gracefully"
+
+✓ Clear imperative tone
+✓ Specific (which bug, which component)
+✓ Concise but descriptive
+
+/* BAD message */
+"fixed stuff"
+"updated"
+"bug"
+
+✗ Too vague
+✗ No context
+✗ Hard to search</code></pre>
+
+<h4>Cleaning Commit History</h4>
+
+<pre><code>/* Squash commits before submitting PR */
+git rebase -i HEAD~3
+
+/* Mark commits to squash */
+pick abc123 First feature work
+squash def456 Oops, fix
+squash ghi789 Another fix
+
+/* Result: One clean commit */
+git push origin --force-with-lease
+
+/* View history */
+git log --oneline
+
+/* Clean history for release */
+git log --oneline main..head
+# Shows what you're adding to main</code></pre>
+
+<h4>Relevant Information</h4>
+
+<pre><code>/* Include context in message body */
+- Link to issue: fixes #123
+- Explain why change was needed
+- Mention any side effects
+- Note any dependencies
+
+/* Example full message */
+feat(payment): validate credit card before processing
+
+Previously, invalid cards would fail silently during 
+processing, causing poor user experience.
+
+Now validates card details on form submit using 
+Stripe API before enabling payment button.
+
+Also updated error handling to show specific issues 
+(expired, invalid number, etc).
+
+Related-to: #789
+Fixes: #456</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Write imperative messages ("add" not "added")</li>
+  <li>First line: subject (under 50 chars)</li>
+  <li>Second line: blank</li>
+  <li>Third+ lines: detailed explanation</li>
+  <li>Reference issues and PRs</li>
+  <li>Explain what and why, not how</li>
+  <li>Keep commits atomic (one logical change)</li>
+</ul>

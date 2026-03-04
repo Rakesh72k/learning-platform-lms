@@ -1,0 +1,143 @@
+<h3>Conditional Rendering in React</h3>
+
+<p>Conditional rendering displays different content based on conditions. This is essential for creating dynamic user interfaces that respond to state, props, or other conditions.</p>
+
+<h4>If-Else Pattern</h4>
+
+<pre><code>function Dashboard({ isLoggedIn }) {
+  if (isLoggedIn) {
+    return &lt;div&gt;Welcome back!&lt;/div&gt;;
+  } else {
+    return &lt;div&gt;Please log in&lt;/div&gt;;
+  }
+}
+
+/* Call from parent */
+&lt;Dashboard isLoggedIn={true} /&gt;</code></pre>
+
+<h4>Ternary Operator</h4>
+
+<pre><code>/* Most common for inline conditional rendering */
+function Status({ isOnline }) {
+  return (
+    &lt;div&gt;
+      {isOnline ? &lt;span&gt;🟢 Online&lt;/span&gt; : &lt;span&gt;🔴 Offline&lt;/span&gt;}
+    &lt;/div&gt;
+  );
+}
+
+/* Nested ternaries (avoid - hard to read) */
+&lt;div&gt;
+  {user.role === 'admin' ? &lt;Admin /&gt; : user.role === 'user' ? &lt;User /&gt; : &lt;Guest /&gt;}
+&lt;/div&gt;</code></pre>
+
+<h4>Logical AND (&&)</h4>
+
+<pre><code>/* Display only if condition is true */
+function NotificationBadge({ unreadCount }) {
+  return (
+    &lt;div&gt;
+      {unreadCount > 0 && &lt;span className="badge"&gt;{unreadCount}&lt;/span&gt;}
+    &lt;/div&gt;
+  );
+}
+
+/* Common pattern for optional elements */
+function Profile({ user }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{user.name}&lt;/h1&gt;
+      {user.bio && &lt;p&gt;{user.bio}&lt;/p&gt;}
+      {user.isVip && &lt;span className="vip-badge"&gt;VIP&lt;/span&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Switch with Component Selection</h4>
+
+<pre><code>/* Select component based on type */
+function renderContent(type) {
+  switch(type) {
+    case 'admin':
+      return &lt;AdminPanel /&gt;;
+    case 'user':
+      return &lt;UserDashboard /&gt;;
+    case 'guest':
+      return &lt;GuestView /&gt;;
+    default:
+      return &lt;NotFound /&gt;;
+  }
+}
+
+function App({ userType }) {
+  return (
+    &lt;div&gt;
+      {renderContent(userType)}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Conditional CSS Classes</h4>
+
+<pre><code>/* Apply classes conditionally */
+function Button({ isPrimary, isDisabled }) {
+  const className = \`btn \${isPrimary ? 'btn-primary' : 'btn-secondary'} \${isDisabled ? 'disabled' : ''}\`;
+  
+  return &lt;button className={className}&gt;Click me&lt;/button&gt;;
+}
+
+/* Using libraries like classnames */
+import classNames from 'classnames';
+
+function Button({ isPrimary, isDisabled, size }) {
+  return (
+    &lt;button className={classNames('btn', {
+      'btn-primary': isPrimary,
+      'btn-secondary': !isPrimary,
+      'btn-disabled': isDisabled,
+      'btn-large': size === 'large',
+      'btn-small': size === 'small'
+    })}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}</code></pre>
+
+<h4>Preventing Rendering</h4>
+
+<pre><code>/* Return null to render nothing */
+function DebugInfo({ debug }) {
+  if (!debug) {
+    return null; /* Don't render anything */
+  }
+  
+  return (
+    &lt;div className="debug-panel"&gt;
+      &lt;p&gt;Debug mode enabled&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* Based on permission */
+function AdminSection({ user }) {
+  if (user.role !== 'admin') {
+    return null;
+  }
+  
+  return (
+    &lt;div className="admin-section"&gt;
+      {/* Admin content */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use ternary for simple if-else</li>
+  <li>Use && for Show/Hide single elements</li>
+  <li>Use switch for multiple options</li>
+  <li>Extract conditionals into separate variables for readability</li>
+  <li>Avoid deeply nested ternaries</li>
+  <li>Return null to conditionally render nothing</li>
+</ul>

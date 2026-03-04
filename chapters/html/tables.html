@@ -1,0 +1,51 @@
+<h3>HTML Tables</h3>
+<p>Tables are used to display data in rows and columns. They should only be used for tabular data, not for page layout.</p>
+
+<h4>Basic Table Structure</h4>
+
+<pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Column 1&lt;/th&gt;
+      &lt;th&gt;Column 2&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Data 1&lt;/td&gt;
+      &lt;td&gt;Data 2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Footer 1&lt;/td&gt;
+      &lt;td&gt;Footer 2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+<h4>Table Elements</h4>
+<ul>
+  <li><strong>&lt;table&gt;:</strong> Container for the entire table</li>
+  <li><strong>&lt;thead&gt;:</strong> Table headers (usually first row)</li>
+  <li><strong>&lt;tbody&gt;:</strong> Main table body content</li>
+  <li><strong>&lt;tfoot&gt;:</strong> Table footer (usually summary row)</li>
+  <li><strong>&lt;tr&gt;:</strong> Table row</li>
+  <li><strong>&lt;th&gt;:</strong> Table header cell</li>
+  <li><strong>&lt;td&gt;:</strong> Table data cell</li>
+</ul>
+
+<h4>Merged Cells</h4>
+
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td colspan="2"&gt;Spans 2 columns&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;Spans 2 rows&lt;/td&gt;
+    &lt;td&gt;Cell&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+<p>Test table creation using the 'Try It' editor below!</p>
+

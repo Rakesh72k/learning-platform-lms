@@ -1,0 +1,84 @@
+<h3>Merge Conflicts in Git</h3>
+
+<p>Merge conflicts occur when Git can't automatically merge changes because two branches modified the same lines. Learning to resolve them is essential for any developer.</p>
+
+<h4>When Conflicts Occur</h4>
+
+<pre><code>/* Two branches with conflicting changes */
+main: [line 5: database = 'production']
+feature-x: [line 5: database = 'staging']
+
+/* Git can't decide which version to keep */
+git merge feature-x
+CONFLICT (content merge): Merge conflict in config.js</code></pre>
+
+<h4>Identifying Conflicts</h4>
+
+<pre><code>/* Conflicted file shows both versions */
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+database: 'production',  /* Current branch */
+=======
+database: 'staging',     /* Incoming branch */
+&gt;&gt;&gt;&gt;&gt;&gt; feature-x
+
+/* Check status */
+git status
+# Both added/modified: config.js</code></pre>
+
+<h4>Resolving Conflicts</h4>
+
+<pre><code>/* Manually edit and choose correct version */
+/* Edit config.js, select which version to keep */
+database: 'production', /* Kept this version */
+
+/* Mark as resolved */
+git add config.js
+
+/* Complete merge */
+git commit -m "Merge feature-x: resolve conflicts"
+
+/* Entire flow */
+git merge feature-x              /* Conflict occurs */
+/* Edit conflicted files manually */
+git add .                        /* Stage resolved files */
+git commit -m "Resolve conflicts"</code></pre>
+
+<h4>Conflict Resolution Tools</h4>
+
+<pre><code>/* View conflicts */
+git diff
+git diff --name-only --diff-filter=U  /* Show only conflicted files */
+
+/* Abort merge if needed */
+git merge --abort
+
+/* Use visual merge tool */
+git mergetool
+
+/* Accept ours (keep current branch) */
+git checkout --ours config.js
+git add config.js
+
+/* Accept theirs (keep incoming branch) */
+git checkout --theirs config.js
+git add config.js</code></pre>
+
+<h4>Preventing Conflicts</h4>
+
+<ul>
+  <li>Keep branches short-lived (merge frequently)</li>
+  <li>Communicate with team about changes</li>
+  <li>Separate concerns in different files</li>
+  <li>Use feature branches for independent work</li>
+  <li>Pull latest changes before starting work</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Read entire conflict carefully before resolving</li>
+  <li>Test after resolving conflicts</li>
+  <li>Don't blindly accept one side</li>
+  <li>Ask team if unsure which version to keep</li>
+  <li>Keep merge commits clean</li>
+</ul>

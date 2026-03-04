@@ -1,0 +1,141 @@
+<h3>Error Boundaries in React</h3>
+
+<p>Error Boundaries catch errors that occur in component's render phase, lifecycle methods, and constructors. They prevent the entire app from crashing when one component has an error.</p>
+
+<h4>Creating Error Boundaries</h4>
+
+<pre><code>import { Component } from 'react';
+
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+  
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+  
+  componentDidCatch(error, errorInfo) {
+    console.error('Error caught:', error, errorInfo);
+    /* Log to error reporting service */
+  }
+  
+  render() {
+    if (this.state.hasError) {
+      return (
+        &lt;div className="error-page"&gt;
+          &lt;h1&gt;Something went wrong&lt;/h1&gt;
+          &lt;p&gt;{this.state.error?.message}&lt;/p&gt;
+          &lt;button onClick={() => window.location.reload()}&gt;
+            Refresh page
+          &lt;/button&gt;
+        &lt;/div&gt;
+      );
+    }
+    
+    return this.props.children;
+  }
+}
+
+/* Use it in app */
+function App() {
+  return (
+    &lt;ErrorBoundary&gt;
+      &lt;MainApp /&gt;
+    &lt;/ErrorBoundary&gt;
+  );
+}</code></pre>
+
+<h4>Granular Error Boundaries</h4>
+
+<pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;header&gt;
+        &lt;ErrorBoundary&gt;
+          &lt;Navigation /&gt;
+        &lt;/ErrorBoundary&gt;
+      &lt;/header&gt;
+      
+      &lt;main&gt;
+        &lt;ErrorBoundary&gt;
+          &lt;Sidebar /&gt;
+        &lt;/ErrorBoundary&gt;
+        
+        &lt;ErrorBoundary&gt;
+          &lt;MainContent /&gt;
+        &lt;/ErrorBoundary&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* If one error boundary fails, others still work */</code></pre>
+
+<h4>What Error Boundaries Don't Catch</h4>
+
+<pre><code>/* Event handlers - use try/catch */
+function ClickHandler() {
+  return (
+    &lt;button onClick={() => {
+      try {
+        riskyFunction();
+      } catch (error) {
+        console.error(error);
+      }
+    }}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}
+
+/* Async code - use try/catch with async/await */
+function AsyncComponent() {
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await fetch('/api/data');
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  }, []);
+}
+
+/* Server-side rendering - use error boundary on server */
+/* Promise rejections - use unhandledrejection listener */</code></pre>
+
+<h4>Error Reporting</h4>
+
+<pre><code>class ErrorBoundary extends Component {
+  componentDidCatch(error, errorInfo) {
+    /* Send to error tracking service (Sentry, etc) */
+    fetch('/api/errors', {
+      method: 'POST',
+      body: JSON.stringify({
+        message: error.toString(),
+        stack: error.stack,
+        componentStack: errorInfo.componentStack,
+        timestamp: new Date()
+      })
+    });
+  }
+  
+  render() {
+    /* ... */
+  }
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Place error boundaries strategically</li>
+  <li>Have multiple boundaries for fine-grained control</li>
+  <li>Log every error for debugging</li>
+  <li>Use try/catch for async and event handlers</li>
+  <li>Show user-friendly error messages</li>
+  <li>Provide recovery options (reload, navigate home)</li>
+  <li>Use error tracking service in production</li>
+</ul>

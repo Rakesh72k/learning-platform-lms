@@ -1,0 +1,83 @@
+<h3>Stashing and Cleaning in Git</h3>
+
+<p>Workspace management is critical for Git workflows. Stashing temporarily saves work, while cleaning removes unwanted files.</p>
+
+<h4>Git Stash Workflow</h4>
+
+<pre><code>/* Save current changes temporarily */
+git stash
+
+/* Verify workspace is clean */
+git status
+# nothing to commit, working tree clean
+
+/* Switch branches or pull updates */
+git checkout main
+git pull origin main
+
+/* Return to your branch */
+git checkout feature
+
+/* Apply saved changes */
+git stash pop
+
+/* Or review before applying */
+git stash show
+git stash apply</code></pre>
+
+<h4>Advanced Stashing</h4>
+
+<pre><code>/* Stash only specific files */
+git stash push file1.js file2.js
+
+/* Stash with descriptive message */
+git stash save "In-progress: fixing login bug"
+
+/* Stash including untracked files */
+git stash -u
+
+/* Create branch from stash */
+git stash branch feature-from-stash
+
+/* Partial stash with interactive mode */
+git stash -p  /* Choose which hunks to stash */</code></pre>
+
+<h4>Git Clean</h4>
+
+<pre><code>/* Preview what will be deleted */
+git clean -d -n
+
+/* Remove untracked files */
+git clean -fd  /* -f: force, -d: directories */
+
+/* Don't remove ignored files */
+git clean -fd -x  /* -x: also remove ignored files */
+
+/* Remove specific files/patterns */
+git clean -fd -- "*.log"</code></pre>
+
+<h4>Workspace Management</h4>
+
+<pre><code>/* Check workspace status */
+git status
+git status -u  /* Show untracked files */
+
+/* Determine what's stashed */
+git stash list
+git stash show stash@{0}
+git stash diff stash@{0}
+
+/* Find lost commits */
+git reflog
+git fsck --lost-found</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use stash for temporary work pauses</li>
+  <li>Name stashes descriptively</li>
+  <li>Apply and delete stashes regularly</li>
+  <li>Clean workspace before major operations</li>
+  <li>Review files before cleaning</li>
+  <li>Keep workspace organized</li>
+</ul>

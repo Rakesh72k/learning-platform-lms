@@ -1,0 +1,29 @@
+<h3>Subqueries</h3>
+<p>Subqueries (nested queries) solve complex problems by breaking them into smaller pieces.</p>
+
+<h4>Subqueries in WHERE</h4>
+
+<pre><code>/* Find users older than average age */
+SELECT name FROM users
+WHERE age > (SELECT AVG(age) FROM users);
+
+/* Find products more expensive than average */
+SELECT name FROM products
+WHERE price > (SELECT AVG(price) FROM products);</code></pre>
+
+<h4>Subqueries in FROM</h4>
+
+<pre><code>/* Use subquery result as table */
+SELECT * FROM (
+  SELECT name, age FROM users WHERE age > 18
+) as adults;</code></pre>
+
+<h4>EXISTS</h4>
+
+<pre><code>/* Users who have placed orders */
+SELECT name FROM users
+WHERE EXISTS (
+  SELECT 1 FROM orders WHERE orders.user_id = users.id
+);</code></pre>
+
+<p>Subqueries make complex queries manageable!</p>

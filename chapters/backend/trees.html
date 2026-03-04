@@ -1,0 +1,86 @@
+<h3>Data Structures: Trees and Graphs</h3>
+
+<p><strong>Chapter Overview:</strong> Trees represent hierarchical relationships (file systems, DOM). Graphs represent networks (social connections, road maps). Both are essential for real-world systems.</p>
+
+<h4>Binary Trees</h4>
+
+<pre><code>class TreeNode<T> {
+  data: T;
+  left: TreeNode<T> | null = null;
+  right: TreeNode<T> | null = null;
+
+  constructor(data: T) {
+    this.data = data;
+  }
+}
+
+class BinaryTree<T> {
+  root: TreeNode<T> | null = null;
+
+  /* Depth-first traversal */
+  traverse(node: TreeNode<T> | null = this.root): T[] {
+    if (!node) return [];
+    const result: T[] = [];
+    result.push(node.data);
+    result.push(...this.traverse(node.left));
+    result.push(...this.traverse(node.right));
+    return result;
+  }
+}
+
+const tree = new BinaryTree<number>();
+tree.root = new TreeNode(1);
+tree.root.left = new TreeNode(2);
+tree.root.right = new TreeNode(3);
+console.log(tree.traverse());  /* [1, 2, 3] */</code></pre>
+
+<h4>Graphs</h4>
+
+<pre><code>class Graph<T> {
+  private adjacencyList: Map<T, T[]> = new Map();
+
+  addVertex(vertex: T): void {
+    if (!this.adjacencyList.has(vertex)) {
+      this.adjacencyList.set(vertex, []);
+    }
+  }
+
+  addEdge(vertex1: T, vertex2: T): void {
+    this.adjacencyList.get(vertex1)?.push(vertex2);
+    this.adjacencyList.get(vertex2)?.push(vertex1);  /* For undirected graph */
+  }
+
+  /* Breadth-first search */
+  bfs(start: T): T[] {
+    const visited = new Set<T>();
+    const queue: T[] = [start];
+    const result: T[] = [];
+
+    while (queue.length > 0) {
+      const vertex = queue.shift()!;
+      if (!visited.has(vertex)) {
+        visited.add(vertex);
+        result.push(vertex);
+        queue.push(...(this.adjacencyList.get(vertex) || []));
+      }
+    }
+    return result;
+  }
+}
+
+const graph = new Graph<string>();
+graph.addVertex("A");
+graph.addVertex("B");
+graph.addVertex("C");
+graph.addEdge("A", "B");
+graph.addEdge("B", "C");
+console.log(graph.bfs("A"));  /* ["A", "B", "C"] */</code></pre>
+
+<h4>Real-World Applications</h4>
+
+<ul>
+  <li><strong>Trees:</strong> File systems, DOM in browsers, organizational hierarchies</li>
+  <li><strong>Graphs:</strong> Social networks, Google Maps, recommendation systems</li>
+</ul>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

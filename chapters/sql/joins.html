@@ -1,0 +1,64 @@
+<h3>SQL Joins</h3>
+<p>Joins combine data from multiple tables. This is one of SQL's most powerful features for working with related data.</p>
+
+<h4>Why Joins Matter</h4>
+
+<p>Relational databases split data across tables to avoid duplication. Joins bring that data back together:</p>
+
+<pre><code>/* Users table */
+UserID | Name  | DepartmentID
+-------|-------|---------------
+1      | John  | 10
+2      | Jane  | 20
+3      | Bob   | 10
+
+/* Departments table */
+DepartmentID | DeptName
+-------------|----------
+10           | Sales
+20           | Engineering</code></pre>
+
+<h4>INNER JOIN</h4>
+
+<p>Returns only matching records from both tables:</p>
+
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+INNER JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>LEFT JOIN</h4>
+
+<p>Returns all from left table, matching from right:</p>
+
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+LEFT JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>RIGHT JOIN</h4>
+
+<p>Returns all from right table, matching from left:</p>
+
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+RIGHT JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>FULL OUTER JOIN</h4>
+
+<p>Returns all records from both tables:</p>
+
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+FULL OUTER JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>Multiple Joins</h4>
+
+<pre><code>SELECT users.name, departments.deptname, projects.projectname
+FROM users
+INNER JOIN departments ON users.departmentid = departments.departmentid
+INNER JOIN projects ON departments.departmentid = projects.departmentid;</code></pre>
+
+<p>Joins are essential for data retrieval in relational databases!</p>

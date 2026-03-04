@@ -1,0 +1,94 @@
+<h3>Regular Expressions</h3>
+<p>Regular expressions (regex) are patterns for matching and manipulating strings. They're powerful for validation and text processing.</p>
+
+<h4>Creating Regular Expressions</h4>
+
+<pre><code>// Literal notation
+let pattern1 = /hello/;
+
+// Constructor
+let pattern2 = new RegExp('hello');
+
+// With flags
+let pattern3 = /hello/i; // i = case-insensitive
+let pattern4 = /hello/g; // g = global (all matches)
+let pattern5 = /hello/m; // m = multiline</code></pre>
+
+<h4>Pattern Characters</h4>
+
+<pre><code>// Literal characters
+/abc/ // matches "abc"
+
+// Character classes
+/[abc]/ // matches a, b, or c
+/[^abc]/ // matches anything except a, b, c
+/[a-z]/ // matches lowercase letters
+/[0-9]/ // matches digits
+/\d/ // digit (same as [0-9])
+/\w/ // word character [a-zA-Z0-9_]
+/\s/ // whitespace
+
+// Quantifiers
+/a+/ // one or more
+/a*/ // zero or more
+/a?/ // zero or one
+/a{3}/ // exactly 3
+/a{2,4}/ // 2 to 4</code></pre>
+
+<h4>Common Patterns</h4>
+
+<pre><code>// Email
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// URL
+/^https?:\/\/.+/
+
+// Phone number
+/^\d{3}-\d{3}-\d{4}$/
+
+// Password (min 8 chars, uppercase, lowercase, digit)
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/</code></pre>
+
+<h4>Matching Methods</h4>
+
+<pre><code>let str = 'Hello World';
+let pattern = /world/i;
+
+// test - returns true/false
+pattern.test(str); // true
+
+// match - returns matches
+str.match(/o/g); // ['o', 'o']
+
+// search - returns index
+str.search(/World/); // 6
+
+// includes - simple check
+str.includes('World'); // true</code></pre>
+
+<h4>Replace Methods</h4>
+
+<pre><code>let str = 'Hello World, Hello JavaScript';
+
+// replace - first match
+str.replace(/Hello/, 'Hi'); // 'Hi World, Hello JavaScript'
+
+// replaceAll - all matches
+str.replaceAll(/Hello/g, 'Hi'); // 'Hi World, Hi JavaScript'
+
+// replace with function
+str.replace(/Hello/g, () => 'Hi');</code></pre>
+
+<h4>Splitting Strings</h4>
+
+<pre><code>// Simple split
+'a,b,c'.split(','); // ['a', 'b', 'c']
+
+// Regex split
+'a1b2c3'.split(/\d/); // ['a', 'b', 'c', '']
+
+// Regex with groups
+'a-b-c'.split(/(-)/); // ['a', '-', 'b', '-', 'c']</code></pre>
+
+<p>Regular expressions are powerful tools for text processing and validation!</p>
+

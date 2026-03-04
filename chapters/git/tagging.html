@@ -1,0 +1,80 @@
+<h3>Tagging and Releases in Git</h3>
+
+<p>Tags mark important points in history like releases. They're immutable references to specific commits, useful for version control and deployments.</p>
+
+<h4>Creating Tags</h4>
+
+<pre><code>/* Lightweight tag (just a reference) */
+git tag v1.0.0
+
+/* Annotated tag (stored as object with metadata) */
+git tag -a v1.0.0 -m "Release version 1.0.0"
+
+/* Tag previous commit */
+git tag v1.0.0 abc123
+
+/* List tags */
+git tag
+git tag -l "v1.*"  /* Filter tags */
+
+/* Show tag details */
+git show v1.0.0</code></pre>
+
+<h4>Pushing Tags</h4>
+
+<pre><code>/* Tags don't push by default */
+git push origin v1.0.0
+
+/* Push all tags */
+git push origin --tags
+
+/* Delete tag locally */
+git tag -d v1.0.0
+
+/* Delete tag on server */
+git push origin :v1.0.0
+/* or modern way */
+git push origin --delete v1.0.0</code></pre>
+
+<h4>Semantic Versioning</h4>
+
+<pre><code>/* MAJOR.MINOR.PATCH */
+v1.2.3
+
+/* MAJOR: Breaking changes */
+/* MINOR: New features (backward compatible) */
+/* PATCH: Bug fixes */
+
+v1.0.0  /* First release */
+v1.1.0  /* Added feature */
+v1.1.1  /* Bug fix */
+v2.0.0  /* Breaking changes */
+
+/* Pre-releases */
+v2.0.0-beta.1
+v2.0.0-rc.1</code></pre>
+
+<h4>Release Workflows</h4>
+
+<pre><code>/* Standard release process */
+1. Create release branch: git checkout -b release/v1.0.0
+2. Update version numbers in code
+3. Commit: git commit -m "Release v1.0.0"
+4. Tag: git tag -a v1.0.0 -m "Release v1.0.0"
+5. Merge back: git checkout main && git merge release/v1.0.0
+6. Push: git push origin main --tags
+
+/* Create GitHub release from tag */
+git push origin main --tags  /* Tags appear on GitHub */
+/* Then create release notes on GitHub UI */</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use semantic versioning</li>
+  <li>Tag releases for reproducibility</li>
+  <li>Annotated tags for releases (with messages)</li>
+  <li>Build/deploy from tags, not branches</li>
+  <li>Document changes in release notes</li>
+  <li>Never modify tags after pushing (immutable!)</li>
+</ul>

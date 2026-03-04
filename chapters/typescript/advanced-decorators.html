@@ -1,0 +1,35 @@
+<h3>Advanced Decorators</h3>
+
+<p><strong>Chapter Overview:</strong> Explore factory decorators, class decorators, property decorators, and parameter decorators for advanced metaprogramming patterns.</p>
+
+<pre><code>/* Decorator factory */
+function LogLevel(level: "info" | "warn" | "error") {
+  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+    const originalMethod = descriptor.value;
+
+    descriptor.value = function (...args: any[]) {
+      console.log(`[${level}] Calling ${propertyKey}`);
+      return originalMethod.apply(this, args);
+    };
+
+    return descriptor;
+  };
+}
+
+class Service {
+  @LogLevel("info")
+  getUser(): string {
+    return "User";
+  }
+
+  @LogLevel("error")
+  saveUser(): void {
+    console.log("Saving...");
+  }
+}
+
+const service = new Service();
+service.getUser();  /* [info] Calling getUser */
+service.saveUser();  /* [error] Calling saveUser */</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

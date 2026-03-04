@@ -1,0 +1,98 @@
+<h3>Error Handling</h3>
+<p>Proper error handling prevents your application from crashing and helps users understand problems.</p>
+
+<h4>Try-Catch</h4>
+
+<pre><code>try {
+  // Code that might throw an error
+  let result = riskyFunction();
+} catch (error) {
+  // Handle the error
+  console.error('Error:', error.message);
+} finally {
+  // Always runs
+  console.log('Cleanup done');
+}</code></pre>
+
+<h4>Throwing Errors</h4>
+
+<pre><code>function validateAge(age) {
+  if (age < 0) {
+    throw new Error('Age cannot be negative');
+  }
+  if (age > 150) {
+    throw new Error('Age seems unrealistic');
+  }
+  return true;
+}
+
+try {
+  validateAge(-5);
+} catch (error) {
+  console.error(error.message);
+}</code></pre>
+
+<h4>Error Types</h4>
+
+<pre><code>// SyntaxError - invalid syntax
+// ReferenceError - undefined variable
+// TypeError - wrong type
+// RangeError - out of range
+// Custom error
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}
+
+throw new ValidationError('Invalid input');</code></pre>
+
+<h4>Common Try-Catch Patterns</h4>
+
+<pre><code>// Safe JSON parsing
+function safeJsonParse(jsonString) {
+  try {
+    return JSON.parse(jsonString);
+  } catch (error) {
+    console.error('Invalid JSON');
+    return null;
+  }
+}
+
+// API call with error handling
+async function fetchData(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Failed to fetch:', error);
+    return null;
+  }
+}</code></pre>
+
+<h4>Console Methods</h4>
+
+<pre><code>console.log('Info message');
+console.warn('Warning message');
+console.error('Error message');
+console.info('Info message');
+console.debug('Debug message');
+console.assert(condition, 'Message if false');
+console.time('label'); // Start timer
+console.timeEnd('label'); // End timer</code></pre>
+
+<h4>Debugging Tools</h4>
+<ul>
+  <li>Browser DevTools (F12/Cmd+Option+I)</li>
+  <li>Breakpoints - pause execution</li>
+  <li>Step through code - step over, step into, step out</li>
+  <li>Watch expressions - monitor variable values</li>
+  <li>Call stack - see function call history</li>
+</ul>
+
+<p>Error handling and debugging skills are essential for professional developers!</p>
+

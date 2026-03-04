@@ -1,0 +1,72 @@
+<h3>Algorithm Basics and Analysis</h3>
+
+<p><strong>Chapter Overview:</strong> Big O notation measures algorithm efficiency. Understanding time and space complexity helps you choose the right algorithm for each problem.</p>
+
+<h4>Big O Notation</h4>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%;">
+  <tr style="background-color: #f2f2f2;">
+    <th>Notation</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>O(1)</td>
+    <td>Constant</td>
+    <td>Always the same time</td>
+    <td>Access array[0]</td>
+  </tr>
+  <tr>
+    <td>O(log n)</td>
+    <td>Logarithmic</td>
+    <td>Halves with each step</td>
+    <td>Binary search</td>
+  </tr>
+  <tr>
+    <td>O(n)</td>
+    <td>Linear</td>
+    <td>Scales with input</td>
+    <td>Simple loop</td>
+  </tr>
+  <tr>
+    <td>O(n log n)</td>
+    <td>Linearithmic</td>
+    <td>Divide and conquer</td>
+    <td>Merge sort</td>
+  </tr>
+  <tr>
+    <td>O(n²)</td>
+    <td>Quadratic</td>
+    <td>Nested loops</td>
+    <td>Bubble sort</td>
+  </tr>
+  <tr>
+    <td>O(2ⁿ)</td>
+    <td>Exponential</td>
+    <td>Explodes quickly</td>
+    <td>Recursive fibonacci</td>
+  </tr>
+</table>
+
+<h4>Time vs Space Complexity</h4>
+
+<pre><code>/* Linear time, constant space */
+function sum(arr: number[]): number {  /* O(n) time, O(1) space */
+  let total = 0;
+  for (let n of arr) {
+    total += n;
+  }
+  return total;
+}
+
+/* Linear time, linear space */
+function double(arr: number[]): number[] {  /* O(n) time, O(n) space */
+  const result = [];
+  for (let n of arr) {
+    result.push(n * 2);
+  }
+  return result;
+}</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

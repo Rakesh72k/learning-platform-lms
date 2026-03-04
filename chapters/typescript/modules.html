@@ -1,0 +1,23 @@
+<h3>Modules and Namespaces</h3>
+
+<p><strong>Chapter Overview:</strong> Organize your TypeScript code into reusable modules using export and import. Prevent naming conflicts with namespaces.</p>
+
+<pre><code>/* math.ts */
+export function add(a: number, b: number): number {
+  return a + b;
+}
+
+export interface Calculator {
+  compute(a: number, b: number): number;
+}
+
+/* main.ts */
+import { add, Calculator } from "./math";
+
+console.log(add(5, 3));  /* 8 */
+
+const calc: Calculator = {
+  compute(a, b) { return a + b; }
+};</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

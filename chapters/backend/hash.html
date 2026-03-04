@@ -1,0 +1,54 @@
+<h3>Hash Tables and Maps</h3>
+
+<p><strong>Chapter Overview:</strong> Hash tables provide near-instant lookups using a hash function to map keys to indices. Understanding hash collisions and resolution strategies is critical.</p>
+
+<pre><code>/* Simple hash implementation */
+class HashTable<K, V> {
+  private table: Array<Array<[K, V]>> = Array(100).fill(null).map(() => []);
+
+  private hash(key: K): number {
+    const str = String(key);
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash += str.charCodeAt(i);
+    }
+    return hash % this.table.length;
+  }
+
+  set(key: K, value: V): void {
+    const index = this.hash(key);
+    for (let i = 0; i < this.table[index].length; i++) {
+      if (this.table[index][i][0] === key) {
+        this.table[index][i][1] = value;
+        return;
+      }
+    }
+    this.table[index].push([key, value]);
+  }
+
+  get(key: K): V | undefined {
+    const index = this.hash(key);
+    for (let i = 0; i < this.table[index].length; i++) {
+      if (this.table[index][i][0] === key) {
+        return this.table[index][i][1];
+      }
+    }
+    return undefined;
+  }
+}
+
+const hashTable = new HashTable<string, number>();
+hashTable.set("age", 30);
+hashTable.set("score", 95);
+console.log(hashTable.get("age"));  /* 30 */</code></pre>
+
+<h4>Use Cases</h4>
+
+<ul>
+  <li>Database indexing</li>
+  <li>Caching systems (Redis)</li>
+  <li>Password storage</li>
+  <li>Duplicate detection</li>
+</ul>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

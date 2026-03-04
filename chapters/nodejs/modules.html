@@ -1,0 +1,16 @@
+<h3>Modules and NPM</h3>
+<p>Modules allow you to organize code and reuse components. NPM is Node.js package manager with millions of reusable packages.</p>
+
+<h4>Creating Modules</h4>
+
+<pre><code>/* math.js - Create a module */
+module.exports = {
+  add: (a, b) => a + b,
+  subtract: (a, b) => a - b,
+  multiply: (a, b) => a * b
+};
+
+/* app.js - Use the module */
+const math = require('./math.js');
+console.log(math.add(5, 3));      /* 8 */
+console.log(math.multiply(4, 5)); /* 20 */

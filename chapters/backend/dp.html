@@ -1,0 +1,36 @@
+<h3>Dynamic Programming</h3>
+
+<p><strong>Chapter Overview:</strong> Solve complex problems by breaking them into overlapping subproblems and memoizing results. The difference between O(2ⁿ) and O(n).</p>
+
+<h4>Fibonacci: Without DP (Slow)</h4>
+
+<pre><code>function fibonacci(n: number): number {
+  if (n <= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);  /* Calls same values many times! */
+}
+
+fibonacci(40);  /* Takes seconds! O(2^n) */</code></pre>
+
+<h4>Fibonacci: With Memoization (Fast)</h4>
+
+<pre><code>function fibonacciMemo(n: number, memo: Map<number, number> = new Map()): number {
+  if (memo.has(n)) return memo.get(n)!;
+  if (n <= 1) return n;
+
+  const result = fibonacciMemo(n - 1, memo) + fibonacciMemo(n - 2, memo);
+  memo.set(n, result);
+  return result;
+}
+
+fibonacciMemo(40);  /* Instant! O(n) */</code></pre>
+
+<h4>Classic Problems</h4>
+
+<ul>
+  <li>Fibonacci sequence</li>
+  <li>Longest common subsequence</li>
+  <li>Edit distance (spell checker)</li>
+  <li>Knapsack problem (resource allocation)</li>
+</ul>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

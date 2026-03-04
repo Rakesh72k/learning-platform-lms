@@ -1,0 +1,114 @@
+<h3>Git Security Best Practices</h3>
+
+<p>Security is critical for Git repositories. Protect credentials, secure branches, and audit access to prevent data breaches and malicious changes.</p>
+
+<h4>Protect Sensitive Data</h4>
+
+<pre><code>/* NEVER commit credentials */
+/* BAD */
+database_password = "super_secret_123"
+api_key = "sk_live_xyz123"
+
+/* GOOD */
+/* Use environment variables */
+/* Store in .env file (gitignored) */
+/* Use secrets management system */
+
+/* .gitignore */
+.env
+.env.local
+*.pem
+secrets/
+config/api_keys.js
+
+/* Remove accidentally committed secrets */
+git rm --cached passwords.txt
+echo "passwords.txt" >> .gitignore
+git commit -m "Remove passwords from repo"</code></pre>
+
+<h4>Signing Commits</h4>
+
+<pre><code>/* GPG sign commits (verify author) */
+git config --global user.signingkey ABC123DEF456
+
+/* Sign commit */
+git commit -S -m "Important security fix"
+
+/* Verify commits */
+git log --show-signature
+
+/* Require signatures on main branch */
+/* Set on GitHub: Settings → Branches → Protection */</code></pre>
+
+<h4>Branch Protection</h4>
+
+<p>Protect main branch from accidental/malicious changes:</p>
+
+<ul>
+  <li>Require pull request reviews before merge</li>
+  <li>Require status checks to pass (tests, CI)</li>
+  <li>Require signed commits</li>
+  <li>Require branches to be up to date</li>
+  <li>Dismiss stale pull request approvals</li>
+  <li>Restrict who can push to main</li>
+</ul>
+
+<h4>Audit Git History</h4>
+
+<pre><code>/* View who changed what */
+git log -p --follow filename
+
+/* See commits by user */
+git log --author="John"
+
+/* Check for suspicious commits */
+git log --all --grep="DELETE"
+
+/* Audit branch deletions */
+git reflog
+git log -g
+
+/* Find when sensitive code was added */
+git log -S "api_key" --oneline</code></pre>
+
+<h4>Secrets Management</h4>
+
+<table>
+  <tr>
+    <th>Method</th>
+    <th>Use Case</th>
+  </tr>
+  <tr>
+    <td>Environment variables</td>
+    <td>Local development</td>
+  </tr>
+  <tr>
+    <td>.env files (gitignored)</td>
+    <td>Local configuration</td>
+  </tr>
+  <tr>
+    <td>GitHub Secrets</td>
+    <td>CI/CD pipelines</td>
+  </tr>
+  <tr>
+    <td>AWS Secrets Manager</td>
+    <td>Production deployment</td>
+  </tr>
+  <tr>
+    <td>HashiCorp Vault</td>
+    <td>Enterprise secret management</td>
+  </tr>
+</table>
+
+<h4>Security Checklist</h4>
+
+<ul>
+  <li>☐ No passwords in repo</li>
+  <li>☐ No API keys in code</li>
+  <li>☐ .env files in .gitignore</li>
+  <li>☐ Main branch is protected</li>
+  <li>☐ PR reviews required</li>
+  <li>☐ Commit signing enabled</li>
+  <li>☐ Regular security audits</li>
+  <li>☐ Access audit trail maintained</li>
+</ul>

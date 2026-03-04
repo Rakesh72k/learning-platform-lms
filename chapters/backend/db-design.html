@@ -1,0 +1,27 @@
+<h3>Database Design and Normalization</h3>
+
+<p><strong>Chapter Overview:</strong> Design databases that are efficient, avoid redundancy, and maintain data integrity. Normalization reduces anomalies.</p>
+
+<h4>Normalization Forms</h4>
+
+<p><strong>1NF (First Normal Form):</strong> No repeated groups</p>
+<pre><code>/* BAD: repeated hobbies column */
+User: {id, name, hobbies: ["reading", "gaming"]}
+
+/* GOOD: separate table */
+User: {id, name}
+Hobby: {userId, hobby}</code></pre>
+
+<p><strong>2NF: Non-key attributes depend on entire key</strong></p>
+<p><strong>3NF: No transitive dependencies</strong></p>
+
+<h4>Denormalization: When to Break Rules</h4>
+
+<ul>
+  <li>Improve query performance</li>
+  <li>Reduce number of joins</li>
+  <li>Cache frequently accessed data</li>
+  <li>Trade storage for speed</li>
+</ul>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

@@ -1,0 +1,29 @@
+<h3>Type Guards and Type Narrowing</h3>
+
+<p><strong>Chapter Overview:</strong> Type guards narrow union types in conditional blocks, helping TypeScript understand exactly which type you're working with at any given point.</p>
+
+<pre><code>function processValue(value: string | number): void {
+  if (typeof value === "string") {
+    console.log(value.toUpperCase());  /* TypeScript knows it's a string */
+  } else {
+    console.log(value * 2);  /* TypeScript knows it's a number */
+  }
+}
+
+interface Cat {
+  meow(): void;
+}
+
+interface Dog {
+  bark(): void;
+}
+
+function sound(animal: Cat | Dog): void {
+  if ("meow" in animal) {
+    animal.meow();  /* It's a Cat */
+  } else {
+    animal.bark();  /* It's a Dog */
+  }
+}</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

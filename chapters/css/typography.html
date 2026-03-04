@@ -1,0 +1,84 @@
+<h3>Fonts and Typography</h3>
+<p>Typography is crucial for readability and visual hierarchy. Good typography improves user experience.</p>
+
+<h4>Font Properties</h4>
+
+<pre><code>h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  font-weight: bold; /* 100-900 or bold, normal, lighter */
+  font-style: italic; /* italic, oblique, normal */
+  line-height: 1.5;
+  letter-spacing: 2px;
+  text-align: center;
+}</code></pre>
+
+<h4>Web Fonts</h4>
+
+<pre><code>/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* @font-face */
+@font-face {
+  font-family: 'CustomFont';
+  src: url('custom-font.woff2') format('woff2');
+}
+
+body {
+  font-family: 'CustomFont', sans-serif;
+}</code></pre>
+
+<h4>Text Properties</h4>
+
+<pre><code>h1 {
+  text-transform: uppercase; /* uppercase, lowercase, capitalize */
+  text-decoration: underline; /* underline, overline, line-through */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  word-spacing: 5px;
+  text-indent: 20px;
+}
+
+p {
+  text-align: justify; /* left, right, center, justify */
+  white-space: nowrap; /* Prevent text wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+
+<h4>Font Stacks</h4>
+
+<pre><code>/* Serif fonts (traditional) */
+font-family: Georgia, 'Times New Roman', serif;
+
+/* Sans-serif fonts (modern) */
+font-family: 'Helvetica Neue', Arial, sans-serif;
+
+/* Monospace fonts (code) */
+font-family: 'Courier New', Courier, monospace;
+
+/* System fonts (fast) */
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;</code></pre>
+
+<h4>Text Truncation</h4>
+
+<pre><code>/* Single line ellipsis */
+p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Multi-line ellipsis */
+p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}</code></pre>
+
+<p>Good typography is the foundation of professional web design!</p>
+

@@ -1,0 +1,98 @@
+<h3>Functions</h3>
+<p>Functions are reusable blocks of code that perform a specific task. They're fundamental to writing organized, maintainable JavaScript.</p>
+
+<h4>Function Declaration</h4>
+
+<pre><code>// Basic function
+function greet() {
+  console.log('Hello!');
+}
+
+greet(); // Call the function
+
+// Function with parameters
+function add(a, b) {
+  return a + b;
+}
+
+console.log(add(5, 3)); // 8
+
+// Function with default parameters
+function greetUser(name = 'Guest') {
+  console.log(`Hello, ${name}!`);
+}
+
+greetUser(); // Hello, Guest!
+greetUser('Alice'); // Hello, Alice!</code></pre>
+
+<h4>Function Expression</h4>
+
+<pre><code>// Anonymous function
+const multiply = function(a, b) {
+  return a * b;
+};
+
+console.log(multiply(4, 5)); // 20
+
+// Named function expression
+const factorial = function fact(n) {
+  if (n <= 1) return 1;
+  return n * fact(n - 1);
+};</code></pre>
+
+<h4>Arrow Functions</h4>
+
+<pre><code>// Modern, concise syntax
+const square = (x) => x * x;
+
+const greet = (name) => {
+  console.log(`Hello, ${name}!`);
+};
+
+// With multiple parameters
+const sum = (a, b) => a + b;
+
+// No parameters
+const random = () => Math.random();</code></pre>
+
+<h4>Rest Parameters</h4>
+
+<pre><code>// Accept any number of arguments
+function sum(...numbers) {
+  return numbers.reduce((a, b) => a + b, 0);
+}
+
+console.log(sum(1, 2, 3, 4, 5)); // 15
+
+// Destructuring parameters
+function printUser({ name, age }) {
+  console.log(`${name} is ${age} years old`);
+}
+
+printUser({ name: 'John', age: 30 });</code></pre>
+
+<h4>Callback Functions</h4>
+
+<pre><code>function processData(data, callback) {
+  console.log('Processing...');
+  callback(data);
+}
+
+processData('Hello', (result) => {
+  console.log(`Result: ${result}`);
+});</code></pre>
+
+<h4>Higher-Order Functions</h4>
+
+<pre><code>// Function that returns another function
+function makeMultiplier(multiplier) {
+  return function(number) {
+    return number * multiplier;
+  };
+}
+
+const double = makeMultiplier(2);
+console.log(double(5)); // 10</code></pre>
+
+<p>Functions are the building blocks of JavaScript. Master them for powerful code organization!</p>
+

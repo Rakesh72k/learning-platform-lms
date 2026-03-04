@@ -1,0 +1,111 @@
+<h3>Code Review Best Practices</h3>
+
+<p>Code reviews improve quality, share knowledge, and catch bugs before deployment. Effective reviews require good communication and clear standards.</p>
+
+<h4>Pull Request Checklist</h4>
+
+<ul>
+  <li>Single responsibility (one feature per PR)</li>
+  <li>Descriptive title and description</li>
+  <li>All tests passing</li>
+  <li>No console errors/warnings</li>
+  <li>Code follows style guide</li>
+  <li>No hardcoded values (use config)</li>
+  <li>Comments for complex logic</li>
+  <li>Performance considered</li>
+</ul>
+
+<h4>Writing Effective PRs</h4>
+
+<pre><code>/* Good PR description */
+## Description
+Fixed login button alignment on mobile devices
+
+## Changes
+- Adjusted flexbox properties
+- Added media query for screens < 768px
+- Updated styling in auth.css
+
+## Testing
+- Tested on iPhone 12 (375px width)
+- Tested on iPad (768px width)
+- Verified existing tests still pass
+
+## Checklist
+- [ ] My code follows style guidelines
+- [ ] I've tested my changes
+- [ ] No breaking changes
+- [ ] Updated documentation if needed
+
+Fixes #234</code></pre>
+
+<h4>Reviewing Code</h4>
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Severity</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Blocker</td>
+    <td>High</td>
+    <td>Security, data loss, breaks functionality</td>
+  </tr>
+  <tr>
+    <td>Major</td>
+    <td>High</td>
+    <td>Logic errors, performance issues</td>
+  </tr>
+  <tr>
+    <td>Minor</td>
+    <td>Low</td>
+    <td>Style, naming, code clarity</td>
+  </tr>
+  <tr>
+    <td>Nit</td>
+    <td>Low</td>
+    <td>Nice-to-have suggestions</td>
+  </tr>
+</table>
+
+<h4>Constructive Feedback</h4>
+
+<pre><code>/* BAD: Dismissive */
+"This is wrong"
+
+/* GOOD: Specific with reasoning */
+"This regex won't handle hyphens in emails. Could we use a library or add test cases for edge cases?"
+
+/* BAD: Demanding */
+"Fix this now"
+
+/* GOOD: Collaborative */
+"I'm concerned about performance here. Have you considered using pagination instead of loading all 10k records?"
+
+/* BAD: Vague */
+"Make this better"
+
+/* GOOD: Clear suggestion */
+"This variable name 'x' isn't descriptive. Consider naming it 'userCount' for clarity."</code></pre>
+
+<h4>Automated Checks</h4>
+
+<ul>
+  <li>Linting and formatting checks</li>
+  <li>Automated tests on every PR</li>
+  <li>Code coverage requirements</li>
+  <li>Security scanning</li>
+  <li>Performance regression detection</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Review PRs promptly (same day if possible)</li>
+  <li>Be respectful and encourage learning</li>
+  <li>Approve if code meets standards</li>
+  <li>Request changes clearly</li>
+  <li>Celebrate good solutions</li>
+  <li>Learn from reviews</li>
+</ul>

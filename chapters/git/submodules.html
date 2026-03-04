@@ -1,0 +1,93 @@
+<h3>Submodules and Subtrees in Git</h3>
+
+<p>Submodules and subtrees allow you to include other Git repositories within your project, useful for managing shared libraries and dependencies.</p>
+
+<h4>Git Submodules</h4>
+
+<pre><code>/* Add submodule */
+git submodule add https://github.com/user/library.git lib/library
+
+/* This creates .gitmodules file */
+[submodule "lib/library"]
+    path = lib/library
+    url = https://github.com/user/library.git
+
+/* Clone repo with submodules */
+git clone --recursive https://github.com/user/project.git
+
+/* Or after clone, initialize submodules */
+git submodule init
+git submodule update
+
+/* Update submodules to latest */
+git submodule foreach pull origin main</code></pre>
+
+<h4>Git Subtrees</h4>
+
+<pre><code>/* Add subtree (copies into your repo) */
+git subtree add --prefix lib/library https://github.com/user/library.git main
+
+/* Pull updates */
+git subtree pull --prefix lib/library https://github.com/user/library.git main
+
+/* Push changes back to subtree */
+git subtree push --prefix lib/library https://github.com/user/library.git main
+
+/* Merge specific commits from subtree repo */
+git subtree pull --prefix lib/library https://github.com/user/library.git feature-branch</code></pre>
+
+<h4>Submodules vs Subtrees</h4>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Submodules</th>
+    <th>Subtrees</th>
+  </tr>
+  <tr>
+    <td>Storage</td>
+    <td>Reference to commit</td>
+    <td>Copies code into repo</td>
+  </tr>
+  <tr>
+    <td>Repo size</td>
+    <td>Smaller</td>
+    <td>Larger</td>
+  </tr>
+  <tr>
+    <td>Setup complexity</td>
+    <td>Extra steps needed</td>
+    <td>Transparent to users</td>
+  </tr>
+  <tr>
+    <td>Contributing back</td>
+    <td>Easier</td>
+    <td>More complex</td>
+  </tr>
+  <tr>
+    <td>Best for</td>
+    <td>External dependencies</td>
+    <td>Internal library code</td>
+  </tr>
+</table>
+
+<h4>Removing Submodules</h4>
+
+<pre><code>/* Delete submodule */
+git submodule deinit lib/library
+git rm lib/library
+git commit
+
+/* Clean up .git/modules if needed */
+rm -rf .git/modules/lib/library</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Submodules for external third-party code</li>
+  <li>Subtrees for shared internal libraries</li>
+  <li>Document submodule setup in README</li>
+  <li>Keep submodule versions pinned</li>
+  <li>Regular updates to dependencies</li>
+  <li>Consider monorepo for many interdependent projects</li>
+</ul>

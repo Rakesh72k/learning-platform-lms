@@ -1,0 +1,106 @@
+<h3>Animations and Transitions</h3>
+<p>Animations and transitions add movement and interactivity to your website, creating engaging user experiences.</p>
+
+<h4>Transitions</h4>
+
+<pre><code>/* Simple transition */
+button {
+  background-color: blue;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: darkblue;
+}
+
+/* Multiple properties */
+div {
+  transition: width 0.3s, height 0.3s, background-color 0.5s;
+}
+
+/* Timing functions */
+div {
+  transition: all 0.3s ease-in;
+  /* ease, ease-in, ease-out, ease-in-out, linear */
+}
+
+/* Delay */
+div {
+  transition: all 0.3s ease 0.1s;
+}</code></pre>
+
+<h4>Animations</h4>
+
+<pre><code>@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.box {
+  animation: slide-in 1s ease-in-out;
+  animation: fade-in 2s ease-out forwards;
+  animation: spin 2s linear infinite;
+}</code></pre>
+
+<h4>Animation Properties</h4>
+
+<pre><code>.box {
+  animation-name: slide-in;
+  animation-duration: 1s;
+  animation-timing-function: ease;
+  animation-delay: 0.5s;
+  animation-iteration-count: infinite; /* or number */
+  animation-direction: normal; /* reverse, alternate */
+  animation-fill-mode: forwards; /* backwards, both */
+}</code></pre>
+
+<h4>Transform</h4>
+
+<pre><code>/* Translate */
+transform: translateX(50px);
+transform: translate(50px, 100px);
+
+/* Scale */
+transform: scale(1.5);
+transform: scaleX(2);
+
+/* Rotate */
+transform: rotate(45deg);
+transform: rotateX(45deg);
+
+/* Skew */
+transform: skew(10deg);
+transform: skewX(10deg);
+
+/* Combine transforms */
+transform: translate(50px) rotate(45deg) scale(1.2);</code></pre>
+
+<h4>Common Animations</h4>
+
+<pre><code>@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}</code></pre>
+
+<p>Animations bring your website to life and improve user engagement!</p>
+

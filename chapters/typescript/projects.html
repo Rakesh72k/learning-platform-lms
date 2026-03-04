@@ -1,0 +1,35 @@
+<h3>Real-World TypeScript Projects</h3>
+
+<p><strong>Chapter Overview:</strong> Apply TypeScript to practical projects: building a REST API with type-safe database queries, creating a CLI tool, and structuring large applications.</p>
+
+<pre><code>/* Example: Type-safe data repository */
+interface Entity {
+  id: string;
+}
+
+class Repository<T extends Entity> {
+  private items: Map<string, T> = new Map();
+
+  save(item: T): void {
+    this.items.set(item.id, item);
+  }
+
+  find(id: string): T | undefined {
+    return this.items.get(id);
+  }
+
+  findAll(): T[] {
+    return Array.from(this.items.values());
+  }
+}
+
+interface User extends Entity {
+  name: string;
+  email: string;
+}
+
+const userRepo = new Repository<User>();
+userRepo.save({ id: "1", name: "Alice", email: "alice@test.com" });
+const user = userRepo.find("1");  /* Type: User | undefined */</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

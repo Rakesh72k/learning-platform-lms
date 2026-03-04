@@ -1,0 +1,52 @@
+<h3>Graph Algorithms</h3>
+
+<p><strong>Chapter Overview:</strong> Shortest path, cycle detection, topological sorting. Essential for networks, maps, and dependency resolution.</p>
+
+<h4>Dijkstra's Algorithm (Shortest Path)</h4>
+
+<pre><code>class DijkstraPath {
+  findShortest(graph: Map<string, Array<[string, number]>>, start: string) {
+    const distances = new Map<string, number>();
+    const visited = new Set<string>();
+
+    for (const [vertex] of graph) {
+      distances.set(vertex, Infinity);
+    }
+    distances.set(start, 0);
+
+    while (visited.size < graph.size) {
+      let current = "";
+      let minDist = Infinity;
+
+      for (const [vertex, dist] of distances) {
+        if (!visited.has(vertex) && dist < minDist) {
+          current = vertex;
+          minDist = dist;
+        }
+      }
+
+      visited.add(current);
+      const neighbors = graph.get(current) || [];
+
+      for (const [neighbor, weight] of neighbors) {
+        const newDist = distances.get(current)! + weight;
+        if (newDist < distances.get(neighbor)!) {
+          distances.set(neighbor, newDist);
+        }
+      }
+    }
+
+    return distances;
+  }
+}
+
+/* Find shortest path from A to all other nodes */
+const graph = new Map<string, Array<[string, number]>>();
+graph.set("A", [["B", 4], ["C", 2]]);
+graph.set("B", [["A", 4], ["C", 1]]);
+graph.set("C", [["A", 2], ["B", 1]]);
+
+const dijkstra = new DijkstraPath();
+console.log(dijkstra.findShortest(graph, "A"));  /* Distances from A */</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

@@ -1,0 +1,50 @@
+<h3>Aggregation and Grouping</h3>
+<p>Aggregate functions calculate values across multiple rows. GROUP BY helps you analyze data by categories.</p>
+
+<h4>Aggregate Functions</h4>
+
+<pre><code>/* COUNT - number of rows */
+SELECT COUNT(*) FROM users;
+SELECT COUNT(email) FROM users WHERE active = TRUE;
+
+/* SUM - total of numeric values */
+SELECT SUM(salary) FROM employees;
+
+/* AVG - average of numeric values */
+SELECT AVG(salary) FROM employees;
+
+/* MIN - smallest value */
+SELECT MIN(salary) FROM employees;
+
+/* MAX - largest value */
+SELECT MAX(salary) FROM employees;</code></pre>
+
+<h4>GROUP BY</h4>
+
+<pre><code>/* Count users by city */
+SELECT city, COUNT(*) as user_count
+FROM users
+GROUP BY city;
+
+/* Sum sales by department */
+SELECT department, SUM(amount) as total_sales
+FROM sales
+GROUP BY department;</code></pre>
+
+<h4>HAVING - Filter Groups</h4>
+
+<pre><code>/* Departments with more than 10 employees */
+SELECT department, COUNT(*) as emp_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 10;</code></pre>
+
+<h4>ORDER BY with Aggregates</h4>
+
+<pre><code>/* Top departments by sales */
+SELECT department, SUM(amount) as total
+FROM sales
+GROUP BY department
+ORDER BY total DESC;</code></pre>
+
+<p>Aggregates and grouping unlock powerful data analysis!</p>

@@ -1,0 +1,157 @@
+<h3>Performance Optimization in Node.js</h3>
+
+<p>Optimizing Node.js applications ensures they handle high loads efficiently, respond quickly, and use resources effectively. Performance problems can be identified, measured, and fixed systematically.</p>
+
+<h4>Identifying Bottlenecks</h4>
+
+<pre><code>/* Measure execution time */
+console.time('operation');
+/* Your code here */
+console.timeEnd('operation');
+
+/* Result: operation: 1234.567ms */
+
+/* Using performance hooks */
+const { performance } = require('perf_hooks');
+
+const start = performance.now();
+/* Your code */
+const end = performance.now();
+console.log(\`Took \${(end - start).toFixed(2)}ms\`);</code></pre>
+
+<h4>Common Performance Problems</h4>
+
+<table>
+  <tr>
+    <th>Problem</th>
+    <th>Cause</th>
+    <th>Solution</th>
+  </tr>
+  <tr>
+    <td>Slow queries</td>
+    <td>Unindexed database columns</td>
+    <td>Add indexes, optimize queries</td>
+  </tr>
+  <tr>
+    <td>Memory leaks</td>
+    <td>Objects not garbage collected</td>
+    <td>Debug with heapsnapshots</td>
+  </tr>
+  <tr>
+    <td>Blocking I/O</td>
+    <td>Synchronous file/network operations</td>
+    <td>Use async operations</td>
+  </tr>
+  <tr>
+    <td>N+1 queries</td>
+    <td>Multiple database queries per item</td>
+    <td>Use JOINs or batch queries</td>
+  </tr>
+</table>
+
+<h4>Caching Strategies</h4>
+
+<pre><code>/* In-memory cache */
+const cache = {};
+
+function getCachedUser(id) {
+  if (cache[id]) {
+    return cache[id];
+  }
+  
+  const user = fetchUserFromDB(id);
+  cache[id] = user;
+  return user;
+}
+
+/* Redis cache */
+const redis = require('redis');
+const client = redis.createClient();
+
+async function getCachedUser(id) {
+  /* Try cache first */
+  const cached = await client.get(\`user:\${id}\`);
+  if (cached) return JSON.parse(cached);
+  
+  /* Fetch from DB */
+  const user = await User.findById(id);
+  
+  /* Store in cache for 1 hour */
+  await client.setEx(\`user:\${id}\`, 3600, JSON.stringify(user));
+  
+  return user;
+}</code></pre>
+
+<h4>Clustering</h4>
+
+<pre><code>/* Use all CPU cores */
+const cluster = require('cluster');
+const os = require('os');
+const express = require('express');
+
+if (cluster.isMaster) {
+  const numWorkers = os.cpus().length;
+  
+  for (let i = 0; i < numWorkers; i++) {
+    cluster.fork(); /* Spawn worker process */
+  }
+  
+  cluster.on('exit', (worker) => {
+    console.log(\`Worker \${worker.process.pid} died\`);
+    cluster.fork(); /* Restart */
+  });
+} else {
+  /* Each worker runs separate Express instance */
+  const app = express();
+  
+  app.get('/', (req, res) => {
+    res.send(\`Hello from worker \${process.pid}\`);
+  });
+  
+  app.listen(3000);
+}</code></pre>
+
+<h4>Profiling with Node Inspector</h4>
+
+<pre><code>/* Start with inspector enabled */
+node --inspect app.js
+
+/* Then open: chrome://inspect */
+/* Can profile:
+- CPU profile (where time is spent)
+- Memory profile (what's using memory)
+- Timeline (tracks events)
+*/
+
+/* Or via command line */
+node --prof app.js        /* Create profile */
+node --prof-process isolate-*.log > profile.txt</code></pre>
+
+<h4>Optimization Best Practices</h4>
+
+<ul>
+  <li>Always use async/await (never block event loop)</li>
+  <li>Cache expensive computations</li>
+  <li>Use clustering on multi-core systems</li>
+  <li>Minimize synchronous operations</li>
+  <li>Compress responses with gzip</li>
+  <li>Use CDN for static assets</li>
+  <li>Database query optimization (indexes, JOINs)</li>
+  <li>Connection pooling for databases</li>
+  <li>Monitor memory and CPU usage</li>
+</ul>
+
+<h4>Performance Testing</h4>
+
+<pre><code>/* Apache Bench */
+ab -n 1000 -c 10 http://localhost:3000/
+
+/* Result:
+Requests per second: 500
+Mean response time: 20ms
+*/
+
+/* Load test with Artillery */
+npm install -g artillery
+
+artillery quick --count 10 --num 100 http://localhost:3000</code></pre>

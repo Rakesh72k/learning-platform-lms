@@ -1,0 +1,17 @@
+<h3>Conditional Types</h3>
+
+<p><strong>Chapter Overview:</strong> Conditional types use the ternary operator on types, creating type-level logic for sophisticated type transformations.</p>
+
+<pre><code>/* If T is assignable to string, return true, else false */
+type IsString<T> = T extends string ? true : false;
+
+type A = IsString<"hello">;  /* true */
+type B = IsString<123>;  /* false */
+
+/* Extract array element type */
+type ArrayElement<T> = T extends (infer U)[] ? U : never;
+
+type StringArray = string[];
+type Element = ArrayElement<StringArray>;  /* string */</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>

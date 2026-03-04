@@ -1,0 +1,86 @@
+<h3>Generics: Writing Reusable, Flexible Code</h3>
+
+<p><strong>Chapter Overview:</strong> Generics allow you to write functions, classes, and interfaces that work with any type while maintaining type safety. They're like template parameters for types.</p>
+
+<hr>
+
+<h4>What Are Generics?</h4>
+
+<p>Generics let one function work with many types while staying type-safe:</p>
+
+<pre><code>/* Without generics: lose type information */
+function getFirstElement(arr: any[]): any {
+  return arr[0];
+}
+
+const result1 = getFirstElement([1, 2, 3]);  /* Any type */
+const result2 = getFirstElement(["a", "b", "c"]);  /* Any type */
+
+/* With generics: maintain type information */
+function getFirstElement<T>(arr: T[]): T {
+  return arr[0];
+}
+
+const result1 = getFirstElement([1, 2, 3]);  /* number */
+const result2 = getFirstElement(["a", "b", "c"]);  /* string */</code></pre>
+
+<h4>Generic Functions</h4>
+
+<pre><code>/* T is a type variable, like a placeholder */
+function identity<T>(value: T): T {
+  return value;
+}
+
+identity<string>("hello");  /* T = string */
+identity<number>(42);  /* T = number */
+identity("hello");  /* T inferred as string */</code></pre>
+
+<h4>Generic Constraints</h4>
+
+<pre><code>/* T must have a length property */
+function getLength<T extends { length: number }>(value: T): number {
+  return value.length;
+}
+
+getLength("hello");  /* Valid: strings have length */
+getLength([1, 2, 3]);  /* Valid: arrays have length */
+getLength(42);  /* ERROR: numbers don't have length */</code></pre>
+
+<h4>Generic Classes</h4>
+
+<pre><code>class Stack<T> {
+  private items: T[] = [];
+
+  push(item: T): void {
+    this.items.push(item);
+  }
+
+  pop(): T | undefined {
+    return this.items.pop();
+  }
+}
+
+const numberStack = new Stack<number>();
+numberStack.push(1);
+numberStack.push(2);
+console.log(numberStack.pop());  /* 2 */
+
+const stringStack = new Stack<string>();
+stringStack.push("hello");
+stringStack.push("world");
+console.log(stringStack.pop());  /* "world" */</code></pre>
+
+<h4>Multiple Type Parameters</h4>
+
+<pre><code>function combine<T, U>(first: T, second: U): [T, U] {
+  return [first, second];
+}
+
+combine<number, string>(42, "hello");  /* [number, string] */
+combine(true, ["a", "b"]);  /* [boolean, string[]] (inferred) */</code></pre>
+
+<h4>Summary</h4>
+
+<p>Generics parameterize types. Write one function that works with many types. Maintain type safety while being flexible.</p>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>
